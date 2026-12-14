@@ -102,14 +102,18 @@ STAY = {
    o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 142, 2, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
    o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 88, 2, 'Suite mit 2 Schlafzimmern, 60 m²'),
    o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 193, 2, '2 Hotelzimmer mit Frühstück')]),
+ 'klia': dict(status='offen', note='Die Ferienhäuser liegen 4–6 km vom Terminal: ohne Mietwagen per Grab-Taxi hin, am Morgen zurück zur Mietwagenstation.', opts=[
+   o('ibis Styles Sepang KLIA', 'concorde', '8,5', '7.730', 91, 1, '1 Zimmer mit Queensize-Bett, Kinder übernachten kostenlos, 1,9 km zum Flughafen'),
+   o('Hm home', 'hm-home', '9,7', '48', 99, 1, 'Ganzes Haus mit 4 Schlafzimmern und 3 Bädern, 5,6 km zum Flughafen'),
+   o('LestariHome2, KLIA Sepang', 'lestarihome-in-klia-sepang', '8,9', '21', 98, 1, 'Ganzes Haus mit 4 Schlafzimmern, 4,8 km zum Flughafen')]),
  'taman': dict(status='offen', opts=[
-   o("D'pinggir Guest Room", 'di-39-pinggir-guest-house', '8,5', '360', 193, 3, '2 Zimmer mit Queensize-Bett'),
-   o('Kirana Guestroom', 'kirana-guestroom', '8,5', '111', 169, 3, '2 Doppelzimmer mit eigenem Bad'),
+   o('Kirana Guestroom', 'kirana-guestroom', '8,5', '111', 178, 3, '2 Doppelzimmer mit eigenem Bad'),
+   o("D'pinggir Guest Room", 'di-39-pinggir-guest-house', '8,5', '360', 200, 3, '2 Zimmer mit Queensize-Bett'),
    o('Xcape Resort', 'xcape-resort-taman-negara', '7,0', '314', 315, 3, '1 Familienzimmer mit Frühstück')]),
- 'cherating': dict(status='offen', note='Preise aus der ersten Suche (15.–18.08., 3 Nächte) – für 16.–18.08. vor dem Buchen neu suchen.', opts=[
-   o('Tanjung Inn', 'tanjung-inn-kuantan', '7,9', '299', 275, 3, '2 Zimmer, nah am Strand'),
-   o('The Nest', 'the-nest-balok', '8,4', '9', 168, 3, '2 Doppelzimmer'),
-   o('Royale Chulan Cherating Chalet', 'royale-chulan-cherating-chalet', '8,2', '1.125', 485, 3, '2 Chalets mit Frühstück, Strandresort (über Budget)')]),
+ 'cherating': dict(status='offen', opts=[
+   o('Tanjung Inn', 'tanjung-inn-kuantan', '7,9', '299', 183, 2, '2 Zimmer, nah am Strand'),
+   o('The Nest', 'the-nest-balok', '8,4', '9', 100, 2, '2 Doppelzimmer'),
+   o('Royale Chulan Cherating Chalet', 'royale-chulan-cherating-chalet', '8,2', '1.125', 323, 2, '2 Chalets mit Frühstück, Strandresort (über Budget)')]),
  'tioman': dict(status='gebucht', opts=[]),
  'batu': dict(status='offen', note='Alternative: gleich 4 Nächte in Kuala Lumpur bleiben – Batu Caves liegt nur 14 km entfernt.', opts=[
    o('Modern Escape Urban 360', 'modern-escape-urban-360-by-luvit-stay', '9,2', '17', 103, 1, '2 Schlafzimmer, 90 m², 2 km zu den Höhlen'),
