@@ -204,7 +204,7 @@ def legmids(p):
             seg = R[a:b + 1]; L = [0]
             for u, v in zip(seg, seg[1:]): L.append(L[-1] + math.dist(u, v))
             k = min(range(len(seg)), key=lambda q: abs(L[q] - L[-1] / 2))
-            s['leg']['mid'] = seg[k]; cur = b
+            s['leg']['mid'] = seg[k]; s['leg']['seg'] = [a, b]; cur = b
         prev = end
 for p in PLANS.values(): legmids(p)
 OFF = {'v1': {'cameron': (0, -30), 'mersing': (-75, 25), 'kl': (70, 0)}, 'v2': {'kl': (70, 0)}}

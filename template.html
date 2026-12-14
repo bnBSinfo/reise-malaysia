@@ -72,6 +72,10 @@ ol.stops small{display:block;opacity:.8;font-size:13px}
 .kmt rect{fill:#fff;stroke:var(--hib);stroke-width:1.5}
 .kmt text{font:600 11px system-ui,sans-serif;fill:#1d2b29;text-anchor:middle}
 .kmt{pointer-events:none}
+.ferry.on{stroke:#a8101a;stroke-width:5}
+.road.hi{stroke:#a8101a;stroke-width:6}
+svg.leg .road.base{opacity:.4}
+.kmt.on rect{fill:#a8101a;stroke:#a8101a}.kmt.on text{fill:#fff}
 .ferry{fill:none;stroke:#0a6c8c;stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
 .cty{font:600 11px Inter,sans-serif;fill:var(--mute);opacity:.8}
 .mk{cursor:pointer}
@@ -196,11 +200,11 @@ try{const v=localStorage.getItem('mytrip-plan');if(PLANS[v])plan=v}catch(_){}
 if(PLANS[location.hash.slice(1)])plan=location.hash.slice(1);
 
 const renderMap=()=>{const p=PLANS[plan];let html=base;
- html+=`<polyline class="road halo" points="${pts(p.route)}"/><polyline class="road" points="${pts(p.route)}"/>`;
- const [a,b]=P(103.8355,2.4305),[c,d]=P(104.158,2.827);html+=`<path class="ferry" d="M${a},${b} Q${(a+c)/2+18},${(b+d)/2+10} ${c},${d}"/>`;
+ html+=`<polyline class="road halo base" points="${pts(p.route)}"/><polyline class="road base" points="${pts(p.route)}"/><polyline id="hiH" class="road halo" points=""/><polyline id="hiL" class="road hi" points=""/>`;
+ const [a,b]=P(103.8355,2.4305),[c,d]=P(104.158,2.827);html+=`<path id="ferry" class="ferry" d="M${a},${b} Q${(a+c)/2+18},${(b+d)/2+10} ${c},${d}"/>`;
  const air=P(101.7016,2.7417);if(!STOPS.some(s=>s.id==='klia'))
  html+=`<g class="mk air" transform="translate(${air})"><g class="sc"><circle r="11"/><text class="n">✈</text><text class="l" x="15" y="18">Flughafen KLIA</text></g></g>`;
- html+=STOPS.filter(s=>s.leg.mid).map(s=>{const [x,y]=P(s.leg.mid[0],s.leg.mid[1]),m=Math.round(s.leg.h*60),t=`${s.leg.km} km · ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`,w=t.length*6.2+12;return `<g class="kmt" transform="translate(${x+s.leg.off[0]},${y+s.leg.off[1]})"><g class="sc"><rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9"/><text y="4">${t}</text></g></g>`}).join('');
+ html+=STOPS.map((s,i)=>[s,i]).filter(([s])=>s.leg.mid).map(([s,i])=>{const [x,y]=P(s.leg.mid[0],s.leg.mid[1]),m=Math.round(s.leg.h*60),t=`${s.leg.km} km · ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`,w=t.length*6.2+12;return `<g class="kmt" data-i="${i}" transform="translate(${x+s.leg.off[0]},${y+s.leg.off[1]})"><g class="sc"><rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9"/><text y="4">${t}</text></g></g>`}).join('');
  html+=p.via.map(k=>{const v=VIA[k],[x,y]=P(v.lon,v.lat);return `<g class="mk via" transform="translate(${x},${y})"><g class="sc"><circle r="7"/><text class="l" x="12" y="5">${esc(v.short)} (Fähre)</text></g></g>`}).join('');
  html+=STOPS.flatMap((s,i)=>(s.leg.pause||[]).map((z,j)=>{const [x,y]=P(z.lon,z.lat);return `<g class="mk pz" data-i="${i}" data-j="${j}" transform="translate(${x},${y})"><g class="sc"><circle r="6"/><text class="l" x="9" y="4">${esc(z.name)}</text></g></g>`})).join('');
  html+=STOPS.flatMap((s,i)=>(s.ex||[]).filter(z=>z.lat).map(z=>{const [x,y]=P(z.lon,z.lat);return `<g class="mk ex" data-i="${i}" transform="translate(${x},${y})"><g class="sc"><circle r="5"/></g></g>`})).join('');
@@ -236,7 +240,15 @@ const cards=(t,a,pz)=>a.length?`<div class="full"><h3>${esc(t)}</h3><div class="
 const stayBox=s=>{const st=s.stay;if(!st)return '';
  if(st.status==='gebucht')return `<div class="stay"><h3>Unterkunft</h3><p class="booked">✓ Gebucht${st.name?': '+esc(st.name):''}</p></div>`;
  return `<div class="stay"><h3>Unterkunft <span class="open">noch offen</span></h3><p class="sm">Vorschläge von Booking.com · 2 Schlafzimmer · Preise für 2 Erw. + 2 Kinder, Stand Dez. 2026</p><ul>${st.opts.map(o=>`<li><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a><span class="sm"> · ${esc(o.score)} (${esc(o.n)} Bewertungen) · <b>${o.pn} €/Nacht</b> (${o.total} € für ${o.nights} ${o.nights>1?'Nächte':'Nacht'})</span><br><span class="sm">${esc(o.info)}</span></li>`).join('')}</ul>${st.note?`<p class="sm">${esc(st.note)}</p>`:''}</div>`};
-const selectPause=(i,j)=>{const s=STOPS[i],z=s.leg.pause[j];
+const hiLeg=i=>{const g=STOPS[i].leg.seg,q=g?pts(PLANS[plan].route.slice(g[0],g[1]+1)):'';
+ $('hiH').setAttribute('points',q);$('hiL').setAttribute('points',q);const f=STOPS[i].id==='tioman';$('ferry').classList.toggle('on',f);svg.classList.toggle('leg',!!g||f);
+ svg.querySelectorAll('.kmt').forEach(k=>k.classList.toggle('on',+k.dataset.i===i));return g};
+const flyLeg=i=>{const s=STOPS[i],g=s.leg.seg;if(!g)return flyTo(s);
+ const xy=PLANS[plan].route.slice(g[0],g[1]+1).map(([lo,la])=>P(lo,la)).concat([P(s.lon,s.lat)]);
+ const r=svg.getBoundingClientRect(),ar=r.width/r.height||1;
+ const minx=Math.min(...xy.map(q=>q[0]))-40,maxx=Math.max(...xy.map(q=>q[0]))+40,miny=Math.min(...xy.map(q=>q[1]))-35,maxy=Math.max(...xy.map(q=>q[1]))+35;
+ let w=Math.max(maxx-minx,120),h=maxy-miny;if(w/h<ar)w=h*ar;else h=w/ar;vb={x:(minx+maxx-w)/2,y:(miny+maxy-h)/2,w,h};draw()};
+const selectPause=(i,j)=>{const s=STOPS[i],z=s.leg.pause[j];hiLeg(i);
  document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i&&b.dataset.j==j));
  svg.querySelectorAll('.mk').forEach(g=>g.classList.toggle('on',g.dataset.i==i&&g.dataset.j==j));
  flyTo(z);
@@ -248,7 +260,7 @@ const selectPause=(i,j)=>{const s=STOPS[i],z=s.leg.pause[j];
 const select=(i,fly)=>{cur=i;const s=STOPS[i];
  svg.querySelectorAll('.mk[data-i]').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
  document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===undefined&&+b.dataset.i===i));svg.querySelectorAll('.mk.pz').forEach(g=>g.classList.remove('on'));
- if(fly)flyTo(s);const l=s.leg;
+ hiLeg(i);if(fly)flyLeg(i);const l=s.leg;
  $('mapgal').innerHTML=`<div class="gal" id="gal" tabindex="0" aria-label="Fotos ${esc(s.name)}">${s.img.map(p=>`<figure><img src="img/${esc(p.f)}.jpg" alt="${esc(p.alt)}"><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
  ${s.img.length>1?`<div class="galnav"><button data-g="-1" aria-label="Vorheriges Foto">‹</button><button data-g="1" aria-label="Nächstes Foto">›</button><span>${s.img.length} Fotos</span></div>`:''}`;
  det.innerHTML=`<div><div class="when">Station ${i+1} · ${esc(s.dates)} · ${nn(s.n)}</div><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p>
