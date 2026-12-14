@@ -102,10 +102,7 @@ STAY = {
    o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 142, 2, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
    o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 88, 2, 'Suite mit 2 Schlafzimmern, 60 m²'),
    o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 193, 2, '2 Hotelzimmer mit Frühstück')]),
- 'klia': dict(status='offen', note='Die Ferienhäuser liegen 4–6 km vom Terminal: ohne Mietwagen per Grab-Taxi hin, am Morgen zurück zur Mietwagenstation.', opts=[
-   o('ibis Styles Sepang KLIA', 'concorde', '8,5', '7.730', 91, 1, '1 Zimmer mit Queensize-Bett, Kinder übernachten kostenlos, 1,9 km zum Flughafen'),
-   o('Hm home', 'hm-home', '9,7', '48', 99, 1, 'Ganzes Haus mit 4 Schlafzimmern und 3 Bädern, 5,6 km zum Flughafen'),
-   o('LestariHome2, KLIA Sepang', 'lestarihome-in-klia-sepang', '8,9', '21', 98, 1, 'Ganzes Haus mit 4 Schlafzimmern, 4,8 km zum Flughafen')]),
+ 'klia': dict(status='gebucht', name='Holiday Inn', opts=[]),
  'taman': dict(status='offen', opts=[
    o('Kirana Guestroom', 'kirana-guestroom', '8,5', '111', 178, 3, '2 Doppelzimmer mit eigenem Bad'),
    o("D'pinggir Guest Room", 'di-39-pinggir-guest-house', '8,5', '360', 200, 3, '2 Zimmer mit Queensize-Bett'),

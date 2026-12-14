@@ -230,7 +230,7 @@ const nn=n=>`${n} ${n>1?'Nächte':'Nacht'}`;
 const det=$('det');
 const cards=(t,a,pz)=>a.length?`<div class="full"><h3>${esc(t)}</h3><div class="cards">${a.map(c=>`<article class="card">${c.f?`<img src="img/${esc(c.f)}.jpg" alt="${esc(c.name)}" loading="lazy">`:''}<div><h4>${esc(c.name)}</h4>${c.d?`<span class="dt">${esc(c.d)}</span>`:''}<p>${esc(c.text)}</p></div></article>`).join('')}</div></div>`:'';
 const stayBox=s=>{const st=s.stay;if(!st)return '';
- if(st.status==='gebucht')return `<div class="stay"><h3>Unterkunft</h3><p class="booked">✓ Gebucht</p></div>`;
+ if(st.status==='gebucht')return `<div class="stay"><h3>Unterkunft</h3><p class="booked">✓ Gebucht${st.name?': '+esc(st.name):''}</p></div>`;
  return `<div class="stay"><h3>Unterkunft <span class="open">noch offen</span></h3><p class="sm">Vorschläge von Booking.com · 2 Schlafzimmer · Preise für 2 Erw. + 2 Kinder, Stand Dez. 2026</p><ul>${st.opts.map(o=>`<li><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a><span class="sm"> · ${esc(o.score)} (${esc(o.n)} Bewertungen) · <b>${o.pn} €/Nacht</b> (${o.total} € für ${o.nights} ${o.nights>1?'Nächte':'Nacht'})</span><br><span class="sm">${esc(o.info)}</span></li>`).join('')}</ul>${st.note?`<p class="sm">${esc(st.note)}</p>`:''}</div>`};
 const selectPause=(i,j)=>{const s=STOPS[i],z=s.leg.pause[j];
  document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i&&b.dataset.j==j));
