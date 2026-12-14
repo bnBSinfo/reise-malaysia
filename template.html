@@ -129,7 +129,7 @@ footer li{margin:3px 0;break-inside:avoid}
  <div class="wrap hero">
   <div>
    <h1>Malaysia-Rundreise</h1>
-   <div class="plans" id="plans" role="group" aria-label="Reiseplan wählen"><button data-p="v2" aria-pressed="true">Hauptplan<small>mit Cherating</small></button><button data-p="v1" aria-pressed="false">Alternative<small>mit Nacht in Mersing</small></button></div>
+   <div class="plans" id="plans" role="group" aria-label="Reiseplan wählen"><button data-p="v2" aria-pressed="true">Hauptplan<small>mit Cherating</small></button><button data-p="v1" aria-pressed="false">Alternative<small>mit Cameron Highlands</small></button></div>
    <p class="lead">Mit dem Mietwagen von den Höhlentempeln in Ipoh in den Regenwald und an die Ostküste, fünf Nächte Insel auf Tioman – zum Schluss Batu Caves und Kuala Lumpur.</p>
    <div class="facts">
     <div><b>17</b><span>Nächte, 10.–27. Aug.</span></div>
@@ -265,7 +265,7 @@ const setPlan=(v,keepStop)=>{plan=v;const p=PLANS[v];STOPS=p.stops;
  $('km').textContent=p.km.toLocaleString('de-DE');$('nst').textContent=STOPS.length;
  $('stops').innerHTML=STOPS.map((s,i)=>(s.leg.pause||[]).map((z,j)=>`<li><button class="pzr" data-i="${i}" data-j="${j}" aria-pressed="false"><span class="pnum">P</span><span>${esc(z.name)}<small>Pause · ${esc(z.d)}</small></span><span class="nts"></span></button></li>`).join('')+`<li><button data-i="${i}" aria-pressed="false"><span class="num">${i+1}</span><span>${esc(s.name)}<small>${esc(s.dates)}</small></span><span class="nts">${nn(s.n)}${s.stay&&s.stay.status==='gebucht'?'<small>✓ gebucht</small>':''}</span></button></li>`).join('');
  $('nbar').innerHTML=STOPS.map((s,i)=>`<button style="flex:${s.n};background:${cols[s.id]}" data-i="${i}" aria-label="${esc(s.name)}, ${nn(s.n)}"><b>${s.n}</b><small>${esc(s.short)}</small></button>`).join('');
- $('gmaps').href=p.gmaps;$('pnote').hidden=v!=='v2';
+ $('gmaps').href=p.gmaps;$("pnote").hidden=true;
  renderMap();fit();select(0,false);
  try{localStorage.setItem('mytrip-plan',v)}catch(_){}
  if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)};
