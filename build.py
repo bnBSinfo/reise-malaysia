@@ -43,8 +43,8 @@ def route(v):
 
 R1, L1 = route('v1'); R2, L2 = route('v2')
 
-def leg(label, kmh, note=''):
-    return dict(label=label, km=round(kmh[0]), h=round(kmh[1], 2), note=note)
+def leg(label, kmh, note='', pz=()):
+    return dict(label=label, km=round(kmh[0]), h=round(kmh[1], 2), note=note, pause=[x for k in pz for x in PZ[k]])
 
 # --- places
 PL = {
@@ -129,6 +129,33 @@ PL['tioman']['logi'] = [
   dict(t='Rawa Island Office – eingezäunt und bewacht, 60 m, 18 RM/Tag, Rawa-Gäste haben Vorrang', u='https://maps.app.goo.gl/MpNMB9eKcNArhVPX6'),
   dict(t='Keine Vorab-Reservierung möglich; im August früh da sein. Angaben laut Reiseblogs 2024/25 – vor Ort prüfen')])]
 
+def z(name, f, text, lat, lon, d=''): return dict(name=name, f=f, text=text, lat=lat, lon=lon, d=d)
+PZ = {
+ 'gopeng': [z('Gua Tempurung', 'tempurung', 'Große Tropfsteinhöhle bei Gopeng mit Holzstegen, geführte Touren von kurz bis abenteuerlich.', 4.415, 101.188, 'Ausfahrt Gopeng, ca. 10 min von der Autobahn'),
+            z("Kellie's Castle", 'kellie', 'Unvollendetes Herrenhaus eines schottischen Pflanzers aus den 1910ern, mit Türmchen und Geheimgängen.', 4.474, 101.087, 'bei Batu Gajah, ca. 20 min vor Ipoh')],
+ 'lipis': [z('Kuala Lipis', 'lipis', 'Ehemalige Hauptstadt von Pahang mit Kolonialbauten und Ladenzeilen – gut für Mittagspause und Tanken.', 4.184, 102.048, 'direkt an der Strecke, etwa auf halbem Weg')],
+ 'kuantan': [z('Sultan-Ahmad-Shah-Moschee', 'kuantanmosque', 'Die Staatsmoschee mit blauen Kuppeln im Zentrum von Kuantan.', 3.807, 103.326, 'Kuantan, ca. 30 min vor Cherating'),
+             z('Teluk Cempedak', 'cempedak', 'Stadtstrand von Kuantan mit Felsen, Promenade und Cafés – ideal zum Beine vertreten.', 3.812, 103.372, 'Kuantan, kleiner Abstecher')],
+ 'pekan': [z('Pekan – Königsstadt', 'pekan', 'Sitz des Sultans von Pahang; das Museum Sultan Abu Bakar zeigt Geschichte und Königsschätze.', 3.493, 103.390, 'direkt an der Küstenstraße')],
+ 'endau': [z('Endau', 'endau', 'Fischerhafen an der Flussmündung – kurze Pause mit Blick auf die Boote, Seafood-Lokale.', 2.653, 103.620, 'ca. 45 min vor Mersing')],
+ 'kluang': [z('Kluang – alter Bahnhof', 'kluang', 'Der historische Bahnhof ist bekannt für das Kluang Rail Coffee mit Kaya-Toast und Kopi.', 2.034, 103.318, 'direkt an der Strecke')],
+ 'ayer': [z('Ayer Hitam', 'ayerhitam', 'Rastort an der alten Hauptstraße, bekannt für Töpferläden und Imbissstände.', 1.917, 103.183, 'kurz vor der Autobahn Nord-Süd')],
+}
+EX = {
+ 'ipoh': [z('Lost World of Tambun', 'tambun', 'Wasser- und Freizeitpark mit heißen Quellen vor Kalksteinfelsen – direkt neben Sunway Onsen.', 4.6247, 101.1556)],
+ 'taman': [z('Schwimmende Restaurants', 'kualatahan', 'Einfache Lokale auf Flößen am Tembeling, gegenüber dem Parkeingang – mit Boot für ein paar Ringgit.', 4.383, 102.401)],
+ 'cherating': [z('Gua Charas', 'charas', 'Höhlentempel in einem Kalksteinberg bei Panching, mit liegendem Buddha in der großen Halle.', 3.906, 103.149, '~45 min'),
+               z('Teluk Cempedak', 'cempedak', 'Stadtstrand von Kuantan mit Felsen und Promenade.', 3.812, 103.372, '~40 min')],
+ 'tioman': [z('Monkey Beach', 'monkey', 'Ruhige Bucht nördlich von ABC, zu Fuß über den Dschungelpfad oder per Wassertaxi.', 2.846, 104.168),
+            z('Asah-Wasserfall', 'asah', 'Wasserfall mit Badebecken im Süden der Insel, gut per Bootsausflug.', 2.648, 104.118),
+            z('Juara Beach', '', 'Langer, ruhiger Sandstrand an der Ostseite – Tagesausflug per Allrad-Taxi über die Inselstraße.', 2.791, 104.205)],
+ 'kl': [z('Thean-Hou-Tempel', 'theanhou', 'Sechsstöckiger chinesischer Tempel mit roten Laternen und Blick über die Stadt.', 3.1219, 101.6866),
+        z('KL Forest Eco Park', 'ecopark', 'Hängebrücken durch Regenwald mitten in der Stadt, unterhalb des KL Tower.', 3.1525, 101.7020),
+        z('Merdeka-Platz', 'merdeka', 'Platz der Unabhängigkeit mit dem Sultan-Abdul-Samad-Gebäude.', 3.1478, 101.6934),
+        z('Putrajaya', 'putra', 'Regierungsstadt mit rosa Putra-Moschee am See – passt auf dem Weg zum Flughafen.', 2.936, 101.692, 'Richtung KLIA')],
+}
+for k, v in EX.items(): PL[k]['ex'] = v
+
 GM1 ='https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 GM2 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Cherating,+26080+Balok,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 FERRY = 'Fähre Mersing → ABC ca. 2 h'
@@ -136,19 +163,19 @@ def st(pid, dates, n, lg): return dict(PL[pid], id=pid, dates=dates, n=n, leg=lg
 
 PLANS = {
  'v2': dict(label='Hauptplan', sub='mit Cherating', gmaps=GM2, route=R2, km=round(sum(l[0] for l in L2)), via=['mersing'],
-  stops=[st('ipoh', '10.–12. Aug.', 2, leg('Flughafen KLIA → Ipoh', L2[0])),
-         st('taman', '12.–15. Aug.', 3, leg('Ipoh → Taman Negara', L2[1])),
-         st('cherating', '15.–18. Aug.', 3, leg('Taman Negara → Cherating', L2[2])),
-         st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[3], '+ ' + FERRY)),
-         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[4], '(nach der Fähre zurück)')),
+  stops=[st('ipoh', '10.–12. Aug.', 2, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
+         st('taman', '12.–15. Aug.', 3, leg('Ipoh → Taman Negara', L2[1], pz=['lipis'])),
+         st('cherating', '15.–18. Aug.', 3, leg('Taman Negara → Cherating', L2[2], pz=['kuantan'])),
+         st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[3], '+ ' + FERRY, pz=['pekan','endau'])),
+         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L2[5]))]),
  'v1': dict(label='Alternative', sub='mit Cameron Highlands', gmaps=GM1, route=R1, km=round(sum(l[0] for l in L1)), via=[],
-  stops=[st('ipoh', '10.–12. Aug.', 2, leg('Flughafen KLIA → Ipoh', L1[0])),
+  stops=[st('ipoh', '10.–12. Aug.', 2, leg('Flughafen KLIA → Ipoh', L1[0], pz=['gopeng'])),
          st('cameron', '12.–14. Aug.', 2, leg('Ipoh → Cameron Highlands', L1[1])),
-         st('taman', '14.–17. Aug.', 3, leg('Cameron Highlands → Taman Negara', L1[2])),
-         st('mersing', '17.–18. Aug.', 1, leg('Taman Negara → Mersing', L1[3])),
+         st('taman', '14.–17. Aug.', 3, leg('Cameron Highlands → Taman Negara', L1[2], pz=['lipis'])),
+         st('mersing', '17.–18. Aug.', 1, leg('Taman Negara → Mersing', L1[3], pz=['kuantan','pekan','endau'])),
          st('tioman', '18.–23. Aug.', 5, dict(label=FERRY, km=0, h=0)),
-         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L1[4], '(nach der Fähre zurück)')),
+         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L1[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L1[5]))]),
 }
 for p in PLANS.values(): assert sum(s['n'] for s in p['stops']) == 17
@@ -157,7 +184,7 @@ VIA = {k: dict(name=PL[k]['name'], short=PL[k]['short'], lat=PL[k]['lat'], lon=P
 TITLES = {'ipoh-keklok': 'Kek Lok Tong', 'ipoh-sampoh': 'Sam Poh Tong', 'cameron': 'BOH-Teeplantage', 'taman-canopy': 'Canopy Walkway',
  'taman-river': 'Sungai Tembeling', 'mersing': 'Mersing', 'tioman-abc': 'Air Batang, Tioman', 'tioman': 'Tioman', 'batu': 'Batu Caves',
  'kl': 'Petronas Towers', 'cherating': 'Cherating Beach', 'cherating-sunset': 'Cherating am Abend'}
-CR = [dict(c, title=TITLES[c['k']]) for c in json.load(open(f'{S}/credits.json'))]
+CR = [dict(c, title=TITLES.get(c['k'], c.get('title2', c['k']))) for c in json.load(open(f'{S}/credits.json')) if c['k'] != 'juara']
 
 j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 h = open(f'{HERE}/template.html').read()
