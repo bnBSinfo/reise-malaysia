@@ -96,17 +96,17 @@ PL = {
 }
 
 BK = 'https://www.booking.com/hotel/my/'
-def o(name, slug, score, n, total, nights, info): return dict(name=name, url=BK + slug + '.de.html', score=score, n=n, total=total, pn=round(total / nights), info=info)
+def o(name, slug, score, n, total, nights, info): return dict(name=name, url=BK + slug + '.de.html', score=score, n=n, total=total, nights=nights, pn=round(total / nights), info=info)
 STAY = {
- 'ipoh': dict(status='offen', note='Preise aus der Suche für 2 Nächte auf 1 Nacht umgerechnet – vor dem Buchen neu suchen.', opts=[
-   o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 71, 1, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
-   o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 44, 1, 'Suite mit 2 Schlafzimmern, 60 m²'),
-   o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 97, 1, '2 Hotelzimmer mit Frühstück')]),
+ 'ipoh': dict(status='offen', opts=[
+   o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 142, 2, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
+   o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 88, 2, 'Suite mit 2 Schlafzimmern, 60 m²'),
+   o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 193, 2, '2 Hotelzimmer mit Frühstück')]),
  'taman': dict(status='offen', opts=[
    o("D'pinggir Guest Room", 'di-39-pinggir-guest-house', '8,5', '360', 193, 3, '2 Zimmer mit Queensize-Bett'),
    o('Kirana Guestroom', 'kirana-guestroom', '8,5', '111', 169, 3, '2 Doppelzimmer mit eigenem Bad'),
    o('Xcape Resort', 'xcape-resort-taman-negara', '7,0', '314', 315, 3, '1 Familienzimmer mit Frühstück')]),
- 'cherating': dict(status='offen', opts=[
+ 'cherating': dict(status='offen', note='Preise aus der ersten Suche (15.–18.08., 3 Nächte) – für 16.–18.08. vor dem Buchen neu suchen.', opts=[
    o('Tanjung Inn', 'tanjung-inn-kuantan', '7,9', '299', 275, 3, '2 Zimmer, nah am Strand'),
    o('The Nest', 'the-nest-balok', '8,4', '9', 168, 3, '2 Doppelzimmer'),
    o('Royale Chulan Cherating Chalet', 'royale-chulan-cherating-chalet', '8,2', '1.125', 485, 3, '2 Chalets mit Frühstück, Strandresort (über Budget)')]),
@@ -169,9 +169,9 @@ def st(pid, dates, n, lg): return dict(PL[pid], id=pid, dates=dates, n=n, leg=lg
 PLANS = {
  'v2': dict(label='Hauptplan', sub='mit Cherating', gmaps=GM2, route=R2, km=round(sum(l[0] for l in L2)), via=['mersing'],
   stops=[st('klia', '10.–11. Aug.', 1, dict(label='Ankunft am Flughafen', km=0, h=0)),
-         st('ipoh', '11.–12. Aug.', 1, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
-         st('taman', '12.–15. Aug.', 3, leg('Ipoh → Taman Negara', L2[1], pz=['lipis'])),
-         st('cherating', '15.–18. Aug.', 3, leg('Taman Negara → Cherating', L2[2], pz=['kuantan'])),
+         st('ipoh', '11.–13. Aug.', 2, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
+         st('taman', '13.–16. Aug.', 3, leg('Ipoh → Taman Negara', L2[1], pz=['lipis'])),
+         st('cherating', '16.–18. Aug.', 2, leg('Taman Negara → Cherating', L2[2], pz=['kuantan'])),
          st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[3], '+ ' + FERRY, pz=['pekan','endau'])),
          st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L2[5]))]),
