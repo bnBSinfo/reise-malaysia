@@ -69,6 +69,9 @@ ol.stops small{display:block;opacity:.8;font-size:13px}
 .land{fill:var(--land);stroke:var(--coast);stroke-width:.6;vector-effect:non-scaling-stroke}
 .road{fill:none;stroke:var(--hib);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .road.halo{stroke:#fff;stroke-width:7;opacity:.85}
+.kmt rect{fill:#fff;stroke:var(--hib);stroke-width:1.5}
+.kmt text{font:600 11px system-ui,sans-serif;fill:#1d2b29;text-anchor:middle}
+.kmt{pointer-events:none}
 .ferry{fill:none;stroke:#0a6c8c;stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
 .cty{font:600 11px Inter,sans-serif;fill:var(--mute);opacity:.8}
 .mk{cursor:pointer}
@@ -197,6 +200,7 @@ const renderMap=()=>{const p=PLANS[plan];let html=base;
  const [a,b]=P(103.8355,2.4305),[c,d]=P(104.158,2.827);html+=`<path class="ferry" d="M${a},${b} Q${(a+c)/2+18},${(b+d)/2+10} ${c},${d}"/>`;
  const air=P(101.7016,2.7417);if(!STOPS.some(s=>s.id==='klia'))
  html+=`<g class="mk air" transform="translate(${air})"><g class="sc"><circle r="11"/><text class="n">✈</text><text class="l" x="15" y="18">Flughafen KLIA</text></g></g>`;
+ html+=STOPS.filter(s=>s.leg.mid).map(s=>{const [x,y]=P(s.leg.mid[0],s.leg.mid[1]),m=Math.round(s.leg.h*60),t=`${s.leg.km} km · ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`,w=t.length*6.2+12;return `<g class="kmt" transform="translate(${x+s.leg.off[0]},${y+s.leg.off[1]})"><g class="sc"><rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9"/><text y="4">${t}</text></g></g>`}).join('');
  html+=p.via.map(k=>{const v=VIA[k],[x,y]=P(v.lon,v.lat);return `<g class="mk via" transform="translate(${x},${y})"><g class="sc"><circle r="7"/><text class="l" x="12" y="5">${esc(v.short)} (Fähre)</text></g></g>`}).join('');
  html+=STOPS.flatMap((s,i)=>(s.leg.pause||[]).map((z,j)=>{const [x,y]=P(z.lon,z.lat);return `<g class="mk pz" data-i="${i}" data-j="${j}" transform="translate(${x},${y})"><g class="sc"><circle r="6"/><text class="l" x="9" y="4">${esc(z.name)}</text></g></g>`})).join('');
  html+=STOPS.flatMap((s,i)=>(s.ex||[]).filter(z=>z.lat).map(z=>{const [x,y]=P(z.lon,z.lat);return `<g class="mk ex" data-i="${i}" transform="translate(${x},${y})"><g class="sc"><circle r="5"/></g></g>`})).join('');

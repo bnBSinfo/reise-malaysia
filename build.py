@@ -190,6 +190,26 @@ PLANS = {
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L1[5]))]),
 }
 for p in PLANS.values(): assert sum(s['n'] for s in p['stops']) == 17
+
+MER = (PL['mersing']['lon'], PL['mersing']['lat'])
+def legmids(p):
+    R = p['route']; cur = 0
+    def near(pt, start):
+        return min(range(start, len(R)), key=lambda k: math.dist(R[k], pt))
+    prev = None
+    for s in p['stops']:
+        end = MER if s['id'] == 'tioman' else (s['lon'], s['lat'])
+        if prev is not None and s['leg']['km']:
+            a = near(prev, cur); b = near(end, a)
+            seg = R[a:b + 1]; L = [0]
+            for u, v in zip(seg, seg[1:]): L.append(L[-1] + math.dist(u, v))
+            k = min(range(len(seg)), key=lambda q: abs(L[q] - L[-1] / 2))
+            s['leg']['mid'] = seg[k]; cur = b
+        prev = end
+for p in PLANS.values(): legmids(p)
+OFF = {'v1': {'cameron': (0, -30), 'mersing': (-75, 25), 'kl': (70, 0)}, 'v2': {'kl': (70, 0)}}
+for v, p in PLANS.items():
+    for s_ in p['stops']: s_['leg']['off'] = OFF[v].get(s_['id'], (0, 0))
 VIA = {k: dict(name=PL[k]['name'], short=PL[k]['short'], lat=PL[k]['lat'], lon=PL[k]['lon']) for k in ['mersing']}
 
 TITLES = {'ipoh-keklok': 'Kek Lok Tong', 'ipoh-sampoh': 'Sam Poh Tong', 'cameron': 'BOH-Teeplantage', 'taman-canopy': 'Canopy Walkway',
