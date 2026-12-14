@@ -90,7 +90,33 @@ PL = {
   img=[dict(f='kl', alt='Petronas Towers bei Nacht, Kuala Lumpur')]),
 }
 
-GM1 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
+BK = 'https://www.booking.com/hotel/my/'
+def o(name, slug, score, n, total, nights, info): return dict(name=name, url=BK + slug + '.de.html', score=score, n=n, total=total, pn=round(total / nights), info=info)
+STAY = {
+ 'ipoh': dict(status='offen', opts=[
+   o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 142, 2, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
+   o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 88, 2, 'Suite mit 2 Schlafzimmern, 60 m²'),
+   o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 193, 2, '2 Hotelzimmer mit Frühstück')]),
+ 'taman': dict(status='offen', opts=[
+   o("D'pinggir Guest Room", 'di-39-pinggir-guest-house', '8,5', '360', 193, 3, '2 Zimmer mit Queensize-Bett'),
+   o('Kirana Guestroom', 'kirana-guestroom', '8,5', '111', 169, 3, '2 Doppelzimmer mit eigenem Bad'),
+   o('Xcape Resort', 'xcape-resort-taman-negara', '7,0', '314', 315, 3, '1 Familienzimmer mit Frühstück')]),
+ 'cherating': dict(status='offen', opts=[
+   o('Tanjung Inn', 'tanjung-inn-kuantan', '7,9', '299', 275, 3, '2 Zimmer, nah am Strand'),
+   o('The Nest', 'the-nest-balok', '8,4', '9', 168, 3, '2 Doppelzimmer'),
+   o('Royale Chulan Cherating Chalet', 'royale-chulan-cherating-chalet', '8,2', '1.125', 485, 3, '2 Chalets mit Frühstück, Strandresort (über Budget)')]),
+ 'tioman': dict(status='gebucht', opts=[]),
+ 'batu': dict(status='offen', note='Alternative: gleich 4 Nächte in Kuala Lumpur bleiben – Batu Caves liegt nur 14 km entfernt.', opts=[
+   o('Modern Escape Urban 360', 'modern-escape-urban-360-by-luvit-stay', '9,2', '17', 103, 1, '2 Schlafzimmer, 90 m², 2 km zu den Höhlen'),
+   o('Veloura Luxury Stay', 'veloura-luxury-stay', '9,7', '10', 74, 1, '3 Schlafzimmer, 1,8 km zu den Höhlen')]),
+ 'kl': dict(status='offen', opts=[
+   o('Opus Residence KL', 'baecation-home-opus-residence', '9,1', '483', 295, 3, '2 Schlafzimmer mit Blick auf die Skyline'),
+   o('Soho Suites KLCC', 'soho-suites-klcc-by-guesthouse-kuala-lumpur', '8,6', '720', 219, 3, '2 Schlafzimmer, 250 m vom Zentrum'),
+   o('Oakwood Hotel & Residence', 'oakwoodhotelkualalumpur', '8,0', '2.093', 484, 3, 'Familien-Apartment mit Frühstück (über Budget)')]),
+}
+for k, v in STAY.items(): PL[k]['stay'] = v
+
+GM1 ='https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 GM2 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Cherating,+26080+Balok,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 FERRY = 'Fähre Mersing → ABC ca. 2 h'
 def st(pid, dates, n, lg): return dict(PL[pid], id=pid, dates=dates, n=n, leg=lg)
