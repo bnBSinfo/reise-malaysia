@@ -86,6 +86,7 @@ ol.stops small{display:block;opacity:.8;font-size:13px}
 .hint{font-size:13px;opacity:.8;margin-top:8px}
 
 #detail{padding:48px 0;border-bottom:1px solid var(--line)}
+#mapgal{margin-top:14px}#mapgal .galnav span{color:#c9d6d1}.stay:first-child{margin-top:0}
 .det{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;gap:0;background:#000}
 .gal figure{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative;aspect-ratio:3/2}
@@ -144,6 +145,7 @@ footer li{margin:3px 0;break-inside:avoid}
     <div class="legend"><span><i></i>Autoroute</span><span><i class="f"></i>Fähre</span><span><b class="dot pzd"></b>Pause</span><span><b class="dot exd"></b>Ausflug</span></div>
    </div>
    <p class="hint">Station anklicken für Fotos und Details · ziehen zum Verschieben, Mausrad oder +/− zum Zoomen</p>
+   <div id="mapgal"></div>
   </div>
  </div>
 </header>
@@ -234,8 +236,8 @@ const selectPause=(i,j)=>{const s=STOPS[i],z=s.leg.pause[j];
  document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i&&b.dataset.j==j));
  svg.querySelectorAll('.mk').forEach(g=>g.classList.toggle('on',g.dataset.i==i&&g.dataset.j==j));
  flyTo(z);
- det.innerHTML=`<div>${z.f?`<div class="gal"><figure><img src="img/${esc(z.f)}.jpg" alt="${esc(z.name)}"><figcaption>${esc(z.name)}</figcaption></figure></div>`:''}</div>
- <div><div class="when">Pause unterwegs · ${esc(s.leg.label)}</div><h2>${esc(z.name)}</h2><p><span class="chip">${esc(z.d)}</span></p><p>${esc(z.text)}</p>
+ $('mapgal').innerHTML=z.f?`<div class="gal"><figure><img src="img/${esc(z.f)}.jpg" alt="${esc(z.name)}"><figcaption>${esc(z.name)}</figcaption></figure></div>`:'';
+ det.innerHTML=`<div><div class="when">Pause unterwegs · ${esc(s.leg.label)}</div><h2>${esc(z.name)}</h2><p><span class="chip">${esc(z.d)}</span></p><p>${esc(z.text)}</p>
  <p><a href="https://www.google.com/maps/search/?api=1&query=${z.lat},${z.lon}" target="_blank" rel="noopener">In Google Maps öffnen</a></p>
  <div class="stepnav"><button data-s="${i}">Weiter zu ${esc(s.short)} ›</button></div></div>`;
  if(innerWidth<900)$('detail').scrollIntoView({behavior:'smooth'})};
@@ -243,19 +245,19 @@ const select=(i,fly)=>{cur=i;const s=STOPS[i];
  svg.querySelectorAll('.mk[data-i]').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
  document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===undefined&&+b.dataset.i===i));svg.querySelectorAll('.mk.pz').forEach(g=>g.classList.remove('on'));
  if(fly)flyTo(s);const l=s.leg;
- det.innerHTML=`<div><div class="gal" id="gal" tabindex="0" aria-label="Fotos ${esc(s.name)}">${s.img.map(p=>`<figure><img src="img/${esc(p.f)}.jpg" alt="${esc(p.alt)}"><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
- ${s.img.length>1?`<div class="galnav"><button data-g="-1" aria-label="Vorheriges Foto">‹</button><button data-g="1" aria-label="Nächstes Foto">›</button><span>${s.img.length} Fotos</span></div>`:''}</div>
- <div><div class="when">Station ${i+1} · ${esc(s.dates)} · ${nn(s.n)}</div><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p>
+ $('mapgal').innerHTML=`<div class="gal" id="gal" tabindex="0" aria-label="Fotos ${esc(s.name)}">${s.img.map(p=>`<figure><img src="img/${esc(p.f)}.jpg" alt="${esc(p.alt)}"><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
+ ${s.img.length>1?`<div class="galnav"><button data-g="-1" aria-label="Vorheriges Foto">‹</button><button data-g="1" aria-label="Nächstes Foto">›</button><span>${s.img.length} Fotos</span></div>`:''}`;
+ det.innerHTML=`<div><div class="when">Station ${i+1} · ${esc(s.dates)} · ${nn(s.n)}</div><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p>
  <div class="drive"><span class="chip">${esc(l.label)}${l.km?`: <b>${l.km} km · ${fmtH(l.h)}</b>`:''}${l.note?' '+esc(l.note):''}</span></div>
  <h3>Höhepunkte</h3><ul>${s.hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
  <div class="tip">${esc(s.tip)}</div>
- ${stayBox(s)}
- ${(s.logi||[]).map(g=>`<div class="stay"><h3>${esc(g.h)}</h3><ul>${g.items.map(it=>`<li class="sm">${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>`:esc(it.t)}</li>`).join('')}</ul></div>`).join('')}
  <div class="stepnav">${i>0?`<button data-s="${i-1}">‹ ${esc(STOPS[i-1].short)}</button>`:''}${i<STOPS.length-1?`<button data-s="${i+1}">${esc(STOPS[i+1].short)} ›</button>`:''}</div></div>
+ <div>${stayBox(s)}
+ ${(s.logi||[]).map(g=>`<div class="stay"><h3>${esc(g.h)}</h3><ul>${g.items.map(it=>`<li class="sm">${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>`:esc(it.t)}</li>`).join('')}</ul></div>`).join('')}</div>
  ${cards('Ausflüge rund um '+s.short,(s.ex||[]),false)}`};
-det.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){select(+b.dataset.s,true);$('detail').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){select(+b.dataset.s,true);$('detail').scrollIntoView({behavior:'smooth'})}
  if(b.dataset.g){const g=$('gal');g.scrollBy({left:+b.dataset.g*g.clientWidth,behavior:'smooth'})}});
-det.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth,behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth,behavior:'smooth'})}});
 
 const cols={klia:'#4a5d58',ipoh:'#0e7c66',cameron:'#2a9d8f',taman:'#1b6b3a',cherating:'#c8553d',mersing:'#e76f51',tioman:'#0a6c8c',batu:'#b5179e',kl:'#d62828'};
 const setPlan=(v,keepStop)=>{plan=v;const p=PLANS[v];STOPS=p.stops;
