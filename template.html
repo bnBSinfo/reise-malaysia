@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malaysia-Rundreise</title>
+<meta name="claude:search" content="Reiseplan für eine Rundreise durch die malaiische Halbinsel mit Mietwagen und Inselaufenthalt. Eine interaktive Karte zeigt Route, Fähre und sieben Stationen; ein Klick öffnet Fotos, Termine, Nächte und Höhepunkte. Dazu ein Nächte-Check als Balken und ein Link zur Route in Google Maps. Reiseroute, Itinerary, Roadtrip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#0b1a17);--ink:light-dark(#12231f,#eef4f1);--mute:light-dark(#4c5f5a,#a9bbb5);
+--jungle:light-dark(#0e4a3c,#0f3a30);--jungle-ink:#f1f7f3;--sea:light-dark(#bfe4e6,#11353b);--land:light-dark(#f3ecd9,#1d2f2a);--coast:light-dark(#9fc8c4,#2e5a56);
+--hib:#e5383b;--sun:#ffb703;--card:light-dark(#ffffff,#122722);--line:light-dark(#e3ddcc,#24403a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:22px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+.plans{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.plans button{min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:inherit;font-weight:600;text-align:start;line-height:1.2}
+.plans button small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.plans button[aria-pressed=true]{background:#fff;color:var(--jungle);border-color:#fff}
+.mk.via circle{fill:#fff;stroke:#0a6c8c;stroke-width:3}
+header{background:var(--jungle);color:var(--jungle-ink);padding:28px 0 36px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.lead{font-size:18px;max-width:34em;opacity:.92;margin:14px 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 22px}
+.facts b{display:block;font:800 30px/1 Sora,sans-serif;color:var(--sun)}
+.facts span{font-size:14px;opacity:.85}
+ol.stops{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.stops button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;background:rgba(255,255,255,.07);color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;min-height:48px}
+ol.stops button:hover{background:rgba(255,255,255,.14)}
+ol.stops button[aria-pressed=true]{background:var(--sun);color:#1b1300;border-color:var(--sun)}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px Sora,sans-serif;background:var(--hib);color:#fff}
+ol.stops small{display:block;opacity:.8;font-size:13px}
+.nts{font-weight:600;font-size:14px;white-space:nowrap}
+
+.mapbox{position:relative;background:var(--sea);border-radius:18px;overflow:hidden;height:min(78vh,640px);min-height:420px}
+#map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#map.drag{cursor:grabbing}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:.6;vector-effect:non-scaling-stroke}
+.road{fill:none;stroke:var(--hib);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.road.halo{stroke:#fff;stroke-width:7;opacity:.85}
+.ferry{fill:none;stroke:#0a6c8c;stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.cty{font:600 11px Inter,sans-serif;fill:var(--mute);opacity:.8}
+.mk{cursor:pointer}
+.mk circle{fill:var(--hib);stroke:#fff;stroke-width:2.5}
+.mk text.n{font:800 12px Sora,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk text.l{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+.mk.on circle{fill:var(--sun);stroke:#1b1300}
+.mk.on text.n{fill:#1b1300}
+.mk.air circle{fill:#1f3d36}
+.tools{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.tools button{width:44px;height:44px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font-size:22px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.legend{position:absolute;left:12px;bottom:12px;background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--hib);vertical-align:middle;margin-inline-end:6px}
+.legend i.f{border-top:3px dashed #0a6c8c}
+.hint{font-size:13px;opacity:.8;margin-top:8px}
+
+#detail{padding:48px 0;border-bottom:1px solid var(--line)}
+.det{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;gap:0;background:#000}
+.gal figure{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative;aspect-ratio:3/2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.galnav{display:flex;gap:8px;margin-top:10px;align-items:center}
+.galnav button,.stepnav button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.galnav span{font-size:14px;color:var(--mute)}
+.when{font:600 15px Inter,sans-serif;color:var(--hib);margin-bottom:6px}
+.det p{margin:12px 0}
+.det ul{padding-inline-start:20px;margin:10px 0 16px}
+.det li{margin:4px 0}
+.drive{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip b{color:var(--hib)}
+.tip{border-inline-start:4px solid var(--sun);padding:8px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
+.stepnav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+
+#naechte{background:var(--jungle);color:var(--jungle-ink);padding:48px 0}
+.nbar{display:flex;border-radius:12px;overflow:hidden;margin:22px 0 10px;min-height:76px}
+.nbar button{border:0;border-inline-end:2px solid var(--jungle);color:#fff;text-align:start;padding:10px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.nbar button:last-child{border:0}
+.nbar b{font:800 22px Sora,sans-serif}
+.nbar small{font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.ticks{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));font-size:12px;opacity:.75;text-align:center}
+.ok{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:17px}
+.ok strong{font:800 44px/1 Sora,sans-serif;color:var(--sun)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--sun);color:#1b1300;font-weight:600;text-decoration:none;margin-top:24px}
+
+footer{padding:36px 0 48px;font-size:13px;color:var(--mute)}
+footer ul{padding-inline-start:18px;columns:2 300px;column-gap:32px}
+footer li{margin:3px 0;break-inside:avoid}
+
+@media(max-width:900px){.hero,.det{grid-template-columns:minmax(0,1fr)}.mapbox{height:70vh;min-height:380px}.nbar small{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <h1>Malaysia-Rundreise</h1>
+   <div class="plans" id="plans" role="group" aria-label="Reiseplan wählen"><button data-p="v2" aria-pressed="true">Hauptplan<small>mit Cherating</small></button><button data-p="v1" aria-pressed="false">Alternative<small>mit Cameron Highlands</small></button></div>
+   <p class="lead">Mit dem Mietwagen von den Höhlentempeln in Ipoh in den Regenwald und an die Ostküste, fünf Nächte Insel auf Tioman – zum Schluss Batu Caves und Kuala Lumpur.</p>
+   <div class="facts">
+    <div><b>17</b><span>Nächte, 10.–27. Aug.</span></div>
+    <div><b id="nst">6</b><span>Unterkünfte</span></div>
+    <div><b id="km">–</b><span>km im Auto</span></div>
+   </div>
+   <ol class="stops" id="stops"></ol>
+  </div>
+  <div>
+   <div class="mapbox">
+    <svg id="map" role="img" aria-label="Karte der malaiischen Halbinsel mit Reiseroute"></svg>
+    <div class="tools"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zall" aria-label="Ganze Route zeigen">⤢</button></div>
+    <div class="legend"><span><i></i>Autoroute</span><span><i class="f"></i>Fähre</span></div>
+   </div>
+   <p class="hint">Station anklicken für Fotos und Details · ziehen zum Verschieben, Mausrad oder +/− zum Zoomen</p>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section id="detail" aria-live="polite"><div class="wrap det" id="det"></div></section>
+
+ <section id="naechte">
+  <div class="wrap">
+   <h2>Nächte-Check: 17 von 17 abgedeckt</h2>
+   <p class="lead">Jeder Block ist so breit wie die Zahl der Nächte. Klick springt zur Station.</p>
+   <div class="nbar" id="nbar"></div>
+   <div class="ticks" id="ticks"></div>
+   <div class="ok"><strong>✓ 17</strong><span>Nächte vom 10. bis 27. August, Abflug am 27.08. ab Kuala Lumpur – in beiden Varianten ohne Lücke.</span></div>
+   <p class="hint" id="pnote">Hinweis: Der Google-Maps-Link dieses Plans enthält noch die Cameron Highlands als Zwischenziel; die Karte oben folgt dem Plan (direkt Ipoh → Taman Negara).</p>
+   <a class="cta" id="gmaps" href="#" target="_blank" rel="noopener">Ganze Route in Google Maps öffnen</a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p>Fahrtstrecken und -zeiten: OpenStreetMap-Routing (OSRM), reine Fahrzeit ohne Pausen und Stau. Küstenlinien: Natural Earth. Fotos: Wikimedia Commons, jeweils mit Urheber und Lizenz:</p>
+  <ul id="credits"></ul>
+ </div>
+</footer>
+
+<script>
+{
+const PLANS=__PLANS__;
+const VIA=__VIA__;
+const LAND=__LAND__;
+const CREDITS=__CREDITS__;
+const B={x0:99.5,x1:104.9,y0:1.15,y1:6.95},K=100;
+const P=(lon,lat)=>[(lon-B.x0)*K,(B.y1-lat)*K];
+const W=(B.x1-B.x0)*K,H=(B.y1-B.y0)*K;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const svg=$('map');
+const pts=a=>a.map(([lo,la])=>P(lo,la).map(v=>v.toFixed(1)).join(',')).join(' ');
+const cities=[["Thailand",100.6,6.6],["Sumatra",100.2,1.6],["Singapur",103.82,1.32],["Südchinesisches Meer",104.0,5.4],["Straße von Malakka",100.0,3.6]];
+const base=LAND.map(d=>`<path class="land" d="${d}"/>`).join('')+cities.map(([t,lo,la])=>{const [x,y]=P(lo,la);return `<text class="cty" x="${x}" y="${y}" text-anchor="middle">${esc(t)}</text>`}).join('');
+let plan='v2',STOPS=[],cur=0;
+try{const v=localStorage.getItem('mytrip-plan');if(PLANS[v])plan=v}catch(_){}
+if(PLANS[location.hash.slice(1)])plan=location.hash.slice(1);
+
+const renderMap=()=>{const p=PLANS[plan];let html=base;
+ html+=`<polyline class="road halo" points="${pts(p.route)}"/><polyline class="road" points="${pts(p.route)}"/>`;
+ const [a,b]=P(103.8355,2.4305),[c,d]=P(104.158,2.827);html+=`<path class="ferry" d="M${a},${b} Q${(a+c)/2+18},${(b+d)/2+10} ${c},${d}"/>`;
+ const air=P(101.7016,2.7417);
+ html+=`<g class="mk air" transform="translate(${air})"><g class="sc"><circle r="11"/><text class="n">✈</text><text class="l" x="15" y="18">Flughafen KLIA</text></g></g>`;
+ html+=p.via.map(k=>{const v=VIA[k],[x,y]=P(v.lon,v.lat);return `<g class="mk via" transform="translate(${x},${y})"><g class="sc"><circle r="7"/><text class="l" x="12" y="5">${esc(v.short)} (Fähre)</text></g></g>`}).join('');
+ html+=STOPS.map((s,i)=>{const [x,y]=P(s.lon,s.lat);return `<g class="mk" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s.name)}" transform="translate(${x},${y})"><g class="sc"><circle r="13"/><text class="n">${i+1}</text><text class="l" x="${s.lx||17}" y="${s.ly||5}" text-anchor="${s.la||'start'}">${esc(s.short)}</text></g></g>`}).join('');
+ svg.innerHTML=html};
+
+let vb={x:0,y:0,w:W,h:H};
+const fit=()=>{const r=svg.getBoundingClientRect(),ar=r.width/r.height||1;const xy=STOPS.map(s=>P(s.lon,s.lat)).concat([P(101.7016,2.7417)]);
+ const minx=Math.min(...xy.map(q=>q[0]))-50,maxx=Math.max(...xy.map(q=>q[0]))+60,miny=Math.min(...xy.map(q=>q[1]))-40,maxy=Math.max(...xy.map(q=>q[1]))+50;
+ let w=maxx-minx,h=maxy-miny;if(w/h<ar)w=h*ar;else h=w/ar;vb={x:(minx+maxx-w)/2,y:(miny+maxy-h)/2,w,h};draw()};
+const draw=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const r=svg.getBoundingClientRect();const s=vb.w/(r.width||600);
+ svg.querySelectorAll('.sc').forEach(g=>g.setAttribute('transform',`scale(${s})`));svg.querySelectorAll('.cty').forEach(t=>t.style.fontSize=(11*s)+'px')};
+const zoom=(f,cx,cy)=>{cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;const nw=Math.min(Math.max(vb.w*f,25),W*1.3);const k=nw/vb.w;vb={x:cx-(cx-vb.x)*k,y:cy-(cy-vb.y)*k,w:nw,h:vb.h*k};draw()};
+const toSvg=e=>{const r=svg.getBoundingClientRect();return [vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h]};
+svg.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=toSvg(e);zoom(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
+let drag=null,moved=false,pinch=null;const ptrs=new Map();
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,e);moved=false;if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,vb:{...vb}};else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),w:vb.w};drag=null}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,e);const r=svg.getBoundingClientRect();
+ if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);const [x,y]=toSvg({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2});zoom(pinch.w*pinch.d/d/vb.w,x,y);moved=true;return}
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;svg.classList.add('drag');if(!svg.hasPointerCapture(e.pointerId))svg.setPointerCapture(e.pointerId)}
+ if(moved){vb.x=drag.vb.x-dx/r.width*vb.w;vb.y=drag.vb.y-dy/r.height*vb.h;draw()}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){drag=null;svg.classList.remove('drag')}};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('click',e=>{if(moved)return;const g=e.target.closest('.mk[data-i]');if(g)select(+g.dataset.i,true)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.mk[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(+g.dataset.i,true)}});
+$('zin').onclick=()=>zoom(1/1.5);$('zout').onclick=()=>zoom(1.5);$('zall').onclick=fit;
+const flyTo=s=>{const [x,y]=P(s.lon,s.lat);const r=svg.getBoundingClientRect(),ar=r.width/r.height||1;const w=Math.min(vb.w,170),h=w/ar;vb={x:x-w/2,y:y-h/2,w,h};draw()};
+
+const fmtH=h=>{const m=Math.round(h*60);return `${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} min`};
+const nn=n=>`${n} ${n>1?'Nächte':'Nacht'}`;
+const det=$('det');
+const select=(i,fly)=>{cur=i;const s=STOPS[i];
+ svg.querySelectorAll('.mk[data-i]').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+ document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ if(fly)flyTo(s);const l=s.leg;
+ det.innerHTML=`<div><div class="gal" id="gal" tabindex="0" aria-label="Fotos ${esc(s.name)}">${s.img.map(p=>`<figure><img src="img/${esc(p.f)}.jpg" alt="${esc(p.alt)}"><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
+ ${s.img.length>1?`<div class="galnav"><button data-g="-1" aria-label="Vorheriges Foto">‹</button><button data-g="1" aria-label="Nächstes Foto">›</button><span>${s.img.length} Fotos</span></div>`:''}</div>
+ <div><div class="when">Station ${i+1} · ${esc(s.dates)} · ${nn(s.n)}</div><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p>
+ <div class="drive"><span class="chip">${esc(l.label)}${l.km?`: <b>${l.km} km · ${fmtH(l.h)}</b>`:''}${l.note?' '+esc(l.note):''}</span></div>
+ <h3>Höhepunkte</h3><ul>${s.hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+ <div class="tip">${esc(s.tip)}</div>
+ <div class="stepnav">${i>0?`<button data-s="${i-1}">‹ ${esc(STOPS[i-1].short)}</button>`:''}${i<STOPS.length-1?`<button data-s="${i+1}">${esc(STOPS[i+1].short)} ›</button>`:''}</div></div>`};
+det.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){select(+b.dataset.s,true);$('detail').scrollIntoView({behavior:'smooth'})}
+ if(b.dataset.g){const g=$('gal');g.scrollBy({left:+b.dataset.g*g.clientWidth,behavior:'smooth'})}});
+det.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth,behavior:'smooth'})}});
+
+const cols={ipoh:'#0e7c66',cameron:'#2a9d8f',taman:'#1b6b3a',cherating:'#c8553d',mersing:'#e76f51',tioman:'#0a6c8c',batu:'#b5179e',kl:'#d62828'};
+const setPlan=(v,keepStop)=>{plan=v;const p=PLANS[v];STOPS=p.stops;
+ document.querySelectorAll('#plans button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===v));
+ $('km').textContent=p.km.toLocaleString('de-DE');$('nst').textContent=STOPS.length;
+ $('stops').innerHTML=STOPS.map((s,i)=>`<li><button data-i="${i}" aria-pressed="false"><span class="num">${i+1}</span><span>${esc(s.name)}<small>${esc(s.dates)}</small></span><span class="nts">${nn(s.n)}</span></button></li>`).join('');
+ $('nbar').innerHTML=STOPS.map((s,i)=>`<button style="flex:${s.n};background:${cols[s.id]}" data-i="${i}" aria-label="${esc(s.name)}, ${nn(s.n)}"><b>${s.n}</b><small>${esc(s.short)}</small></button>`).join('');
+ $('gmaps').href=p.gmaps;$('pnote').hidden=v!=='v2';
+ renderMap();fit();select(0,false);
+ try{localStorage.setItem('mytrip-plan',v)}catch(_){}
+ if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)};
+$('plans').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.p!==plan)setPlan(b.dataset.p)});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(PLANS[v]&&v!==plan)setPlan(v)});
+$('stops').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i,true)});
+$('nbar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){select(+b.dataset.i,true);$('detail').scrollIntoView({behavior:'smooth'})}});
+$('ticks').innerHTML=Array.from({length:17},(_,k)=>`<span>${10+k}.</span>`).join('');
+$('credits').innerHTML=CREDITS.map(c=>`<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a> – ${esc(c.artist)}, ${esc(c.lic)}</li>`).join('');
+setPlan(plan);
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+}
+</script>
+</body>
+</html>
