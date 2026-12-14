@@ -115,6 +115,19 @@ STAY = {
    o('Oakwood Hotel & Residence', 'oakwoodhotelkualalumpur', '8,0', '2.093', 484, 3, 'Familien-Apartment mit Frühstück (über Budget)')]),
 }
 for k, v in STAY.items(): PL[k]['stay'] = v
+PL['tioman']['logi'] = [
+ dict(h='Fähre Mersing → Air Batang (ABC)', items=[
+  dict(t='Bluewater Express, Ziel „Air Batang (ABC)“ wählen, nicht Tekek'),
+  dict(t='Buchen über Easybook', u='https://www.easybook.com/ferry/operator/blue-water-express'),
+  dict(t='Buchen über BusOnlineTicket (Strecke Mersing → Air Batang)', u='https://www.busonlineticket.com/booking/mersing-to-kg-air-batang-jetty-ferry-tickets'),
+  dict(t='Fahrplan erscheint meist Mitte des Vormonats (für August also ca. Mitte Juli); Abfahrten hängen von der Tide ab'),
+  dict(t='Tickets an Schalter W1/W2 im Mersing Harbour Centre abholen, 1 h vor Abfahrt (Schluss 20 min vorher); Marinepark-Gebühr an Schalter R23'),
+  dict(t='Mersing Jetty in Google Maps', u='https://maps.app.goo.gl/oSzwaoALiDyhL9PF9')]),
+ dict(h='Parkplatz für den Mietwagen (5 Tage)', items=[
+  dict(t='Empfehlung: Majlis Daerah Mersing – mit Tor und bewacht, 400 m zum Jetty, 15 RM/Tag (ca. 75 RM für 5 Tage)', u='https://maps.app.goo.gl/6N6u8viNrMFMKuLZA'),
+  dict(t='Mersing Jetty Car Park – bewacht, 120 m, 15 RM/Tag, wer zuerst kommt', u='https://maps.app.goo.gl/X7CW2WxhZmJb58Cx9'),
+  dict(t='Rawa Island Office – eingezäunt und bewacht, 60 m, 18 RM/Tag, Rawa-Gäste haben Vorrang', u='https://maps.app.goo.gl/MpNMB9eKcNArhVPX6'),
+  dict(t='Keine Vorab-Reservierung möglich; im August früh da sein. Angaben laut Reiseblogs 2024/25 – vor Ort prüfen')])]
 
 GM1 ='https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 GM2 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Cherating,+26080+Balok,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'

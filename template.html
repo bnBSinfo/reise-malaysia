@@ -225,6 +225,7 @@ const select=(i,fly)=>{cur=i;const s=STOPS[i];
  <h3>Höhepunkte</h3><ul>${s.hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
  <div class="tip">${esc(s.tip)}</div>
  ${stayBox(s)}
+ ${(s.logi||[]).map(g=>`<div class="stay"><h3>${esc(g.h)}</h3><ul>${g.items.map(it=>`<li class="sm">${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>`:esc(it.t)}</li>`).join('')}</ul></div>`).join('')}
  <div class="stepnav">${i>0?`<button data-s="${i-1}">‹ ${esc(STOPS[i-1].short)}</button>`:''}${i<STOPS.length-1?`<button data-s="${i+1}">${esc(STOPS[i+1].short)} ›</button>`:''}</div></div>`};
 det.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){select(+b.dataset.s,true);$('detail').scrollIntoView({behavior:'smooth'})}
  if(b.dataset.g){const g=$('gal');g.scrollBy({left:+b.dataset.g*g.clientWidth,behavior:'smooth'})}});
