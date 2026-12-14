@@ -142,6 +142,7 @@ def z(name, f, text, lat, lon, d=''): return dict(name=name, f=f, text=text, lat
 PZ = {
  'gopeng': [z('Gua Tempurung', 'tempurung', 'Große Tropfsteinhöhle bei Gopeng mit Holzstegen, geführte Touren von kurz bis abenteuerlich.', 4.415, 101.188, 'Ausfahrt Gopeng, ca. 10 min von der Autobahn'),
             z("Kellie's Castle", 'kellie', 'Unvollendetes Herrenhaus eines schottischen Pflanzers aus den 1910ern, mit Türmchen und Geheimgängen.', 4.474, 101.087, 'bei Batu Gajah, ca. 20 min vor Ipoh')],
+ 'highlands': [z('Cameron Highlands', 'cameron', 'Die Strecke führt bei Ringlet durch das Hochland: Abstecher nach Tanah Rata zum Mittagessen oder zur BOH-Teeplantage Sungai Palas mit Teestube über den Feldern. Kühle Luft, Erdbeerfarmen am Weg.', 4.4721, 101.3801, 'Ringlet liegt an der Strecke; Tanah Rata ca. 15 min, BOH-Teestube ca. 40 min Umweg')],
  'lipis': [z('Kuala Lipis', 'lipis', 'Ehemalige Hauptstadt von Pahang mit Kolonialbauten und Ladenzeilen – gut für Mittagspause und Tanken.', 4.184, 102.048, 'direkt an der Strecke, etwa auf halbem Weg')],
  'kuantan': [z('Sultan-Ahmad-Shah-Moschee', 'kuantanmosque', 'Die Staatsmoschee mit blauen Kuppeln im Zentrum von Kuantan.', 3.807, 103.326, 'Kuantan, ca. 30 min vor Cherating'),
              z('Teluk Cempedak', 'cempedak', 'Stadtstrand von Kuantan mit Felsen, Promenade und Cafés – ideal zum Beine vertreten.', 3.812, 103.372, 'Kuantan, kleiner Abstecher')],
@@ -174,7 +175,7 @@ PLANS = {
  'v2': dict(label='Hauptplan', sub='mit Cherating', gmaps=GM2, route=R2, km=round(sum(l[0] for l in L2)), via=['mersing'],
   stops=[st('klia', '10.–11. Aug.', 1, dict(label='Ankunft am Flughafen', km=0, h=0)),
          st('ipoh', '11.–13. Aug.', 2, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
-         st('taman', '13.–16. Aug.', 3, leg('Ipoh → Taman Negara', L2[1], pz=['lipis'])),
+         st('taman', '13.–16. Aug.', 3, leg('Ipoh → Taman Negara', L2[1], pz=['highlands','lipis'])),
          st('cherating', '16.–18. Aug.', 2, leg('Taman Negara → Cherating', L2[2], pz=['kuantan'])),
          st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[3], '+ ' + FERRY, pz=['pekan','endau'])),
          st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
