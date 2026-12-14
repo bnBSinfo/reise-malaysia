@@ -206,7 +206,7 @@ if(PLANS[location.hash.slice(1)])plan=location.hash.slice(1);
 
 const renderMap=()=>{const p=PLANS[plan];let html=base;
  html+=`<polyline class="road halo base" points="${pts(p.route)}"/><polyline class="road base" points="${pts(p.route)}"/><polyline id="hiH" class="road halo" points=""/><polyline id="hiL" class="road hi" points=""/>`;
- const [a,b]=P(103.8355,2.4305),[c,d]=P(104.158,2.827);html+=`<path id="ferry" class="ferry" d="M${a},${b} Q${(a+c)/2+18},${(b+d)/2+10} ${c},${d}"/>`;
+ const [a,b]=P(103.6228,2.6582),[c,d]=P(104.158,2.827);html+=`<path id="ferry" class="ferry" d="M${a},${b} Q${(a+c)/2+18},${(b+d)/2+10} ${c},${d}"/>`;
  const air=P(101.7016,2.7417);if(!STOPS.some(s=>s.id==='klia'))
  html+=`<g class="mk air" transform="translate(${air})"><g class="sc"><circle r="11"/><text class="n">✈</text><text class="l" x="15" y="18">Flughafen KLIA</text></g></g>`;
  html+=STOPS.map((s,i)=>[s,i]).filter(([s])=>s.leg.mid).map(([s,i])=>{const [x,y]=P(s.leg.mid[0],s.leg.mid[1]),m=Math.round(s.leg.h*60),t=`${s.leg.km} km · ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`,w=t.length*6.2+12;return `<g class="kmt" data-i="${i}" transform="translate(${x+s.leg.off[0]},${y+s.leg.off[1]})"><g class="sc"><rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9"/><text y="4">${t}</text></g></g>`}).join('');

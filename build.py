@@ -73,11 +73,11 @@ PL = {
   hi=['Abendliche Bootstour auf dem Cherating River zu Glühwürmchen in den Mangroven', 'Strandzeit und Baden an der Bucht', 'Schildkröten-Schutzstation am Chendor-Strand (Öffnungszeiten vorher prüfen)', 'Fischerdorf-Atmosphäre und Seafood am Abend'],
   tip='Glühwürmchen-Touren starten nach Sonnenuntergang und sind in dunklen, mondarmen Nächten am schönsten.',
   img=[dict(f='cherating', alt='Strand von Cherating'), dict(f='turtle-a', alt='Meeresschildkröte in der Schutzstation bei Cherating'), dict(f='turtle-b', alt='Junge Schildkröten in der Schutzstation bei Cherating'), dict(f='mangrove', alt='Mangroven-Steg (Beispielfoto aus Kuala Selangor – so sieht es auch am Cherating River aus)'), dict(f='hornbill', alt='Nashornvogel in Cherating'), dict(f='cherating-sunset', alt='Cherating nach Sonnenuntergang')]),
- 'mersing': dict(name='Mersing', short='Mersing', lat=2.4305, lon=103.8355,
-  text='Kleine Hafenstadt an der Ostküste und Ablegestelle der Fähren nach Tioman.',
-  hi=['Fährtickets am Mersing-Jetty sichern', 'Fischmarkt und Seafood am Fluss', 'Ruhiger Abend vor der Überfahrt'],
-  tip='Den Mietwagen für die Inseltage auf einem bewachten Parkplatz am Jetty abstellen. Fähr-Abfahrten richten sich nach der Tide.',
-  img=[dict(f='mersing', alt='Brücke über den Mersing-Fluss')]),
+ 'mersing': dict(name='Tanjung Gemok (Endau)', short='Tanjung Gemok', lat=2.6582, lon=103.6228,
+  text='Fährhafen für Tioman an der Mündung des Endau-Flusses, rund 40 km nördlich von Mersing. Die Fähren hängen hier weniger von den Gezeiten ab als in Mersing; gleich über der Brücke liegt das Fischerstädtchen Endau.',
+  hi=['Fährtickets vorab online buchen, am Terminal 60–90 min vor Abfahrt sein', 'Seafood in Endau, gleich über der Brücke', 'Mietwagen für die Inseltage am Terminal abstellen', 'Mersing liegt ca. 35 min südlich'],
+  tip='Die Fahrpläne richten sich nach den Gezeiten und erscheinen oft erst wenige Wochen vorher – Abfahrtszeit kurz vor der Reise prüfen. Bargeld (Ringgit) für Parkplatz und Marinepark-Gebühr mitnehmen.',
+  img=[dict(f='gemok', alt='Wahrzeichen am Dataran Tanjung Gemok'), dict(f='endaubridge', alt='Brücke über den Endau-Fluss'), dict(f='endau', alt='Fischerhafen Endau')]),
  'tioman': dict(name='Tioman – ABC-Bucht', short='Tioman (ABC)', lat=2.8270, lon=104.1580, lx=-17, la='end',
   text='Fester Inselaufenthalt an der Air-Batang-Bucht („ABC“): kleine Chalets am Wasser, Korallenriffe direkt vor dem Steg, Dschungel im Rücken und keine Autostraße.',
   hi=['Schnorcheln am Hausriff und an Renggis Island', 'Wanderung über den Küstenpfad zur Monkey Beach', 'Bootsausflug zu Badebuchten und Wasserfall', 'Sonnenuntergang am ABC-Jetty'],
@@ -122,19 +122,17 @@ STAY = {
 }
 for k, v in STAY.items(): PL[k]['stay'] = v
 PL['tioman']['logi'] = [
- dict(h='Fähre Mersing → Air Batang (ABC)', items=[
-  dict(t='Bluewater Express, Ziel „Air Batang (ABC)“ wählen, nicht Tekek'),
-  dict(t='Buchen über Easybook', u='https://www.easybook.com/ferry/operator/blue-water-express'),
-  dict(t='Buchen über BusOnlineTicket (Strecke Mersing → Air Batang)', u='https://www.busonlineticket.com/booking/mersing-to-kg-air-batang-jetty-ferry-tickets'),
-  dict(t='Fahrplan erscheint meist Mitte des Vormonats (für August also ca. Mitte Juli); Abfahrten hängen von der Tide ab'),
-  dict(t='Tickets an Schalter W1/W2 im Mersing Harbour Centre abholen, 1 h vor Abfahrt (Schluss 20 min vorher); Marinepark-Gebühr an Schalter R23'),
-  dict(t='Mersing Jetty in Google Maps', u='https://maps.app.goo.gl/oSzwaoALiDyhL9PF9')]),
+ dict(h='Fähre Tanjung Gemok → Air Batang (ABC)', items=[
+  dict(t='Bluewater Express (Hauptbetreiber ab Tanjung Gemok), Ziel „Air Batang (ABC)“ wählen, nicht Tekek; Fahrzeit ca. 1,5–2,5 h'),
+  dict(t='Buchen über Easybook – Abfahrtshafen Tanjung Gemok wählen', u='https://www.easybook.com/ferry/operator/blue-water-express'),
+  dict(t='Alternativ BusOnlineTicket oder tiomanferry.com', u='https://tiomanferry.com'),
+  dict(t='Meist 1–2 Abfahrten am Tag, vormittags bis früher Nachmittag; Fahrplan erscheint erst wenige Wochen vorher'),
+  dict(t='60–90 min vor Abfahrt am Terminal sein: Bordkarte abholen, Marinepark-Gebühr zahlen'),
+  dict(t='Fährterminal Tanjung Gemok in Google Maps', u='https://www.google.com/maps/search/?api=1&query=Jeti+Penumpang+Tanjung+Gemok')]),
  dict(h='Parkplatz für den Mietwagen (5 Tage)', items=[
-  dict(t='Empfehlung: Majlis Daerah Mersing – mit Tor und bewacht, 400 m zum Jetty, 15 RM/Tag (ca. 75 RM für 5 Tage)', u='https://maps.app.goo.gl/6N6u8viNrMFMKuLZA'),
-  dict(t='Mersing Jetty Car Park – bewacht, 120 m, 15 RM/Tag, wer zuerst kommt', u='https://maps.app.goo.gl/X7CW2WxhZmJb58Cx9'),
-  dict(t='Rawa Island Office – eingezäunt und bewacht, 60 m, 18 RM/Tag, Rawa-Gäste haben Vorrang', u='https://maps.app.goo.gl/MpNMB9eKcNArhVPX6'),
-  dict(t='Keine Vorab-Reservierung möglich; im August früh da sein. Angaben laut Reiseblogs 2024/25 – vor Ort prüfen')])]
-
+  dict(t='Parkplätze direkt am Terminal und private Plätze in Gehweite, wer zuerst kommt', u='https://www.google.com/maps/search/?api=1&query=parking+Tanjung+Gemok+jetty'),
+  dict(t='Ca. 10–15 RM/Tag offen, ca. 20 RM/Tag überdacht (ca. 50–100 RM für 5 Tage); Bargeld mitnehmen'),
+  dict(t='Teils umzäunt und tagsüber beaufsichtigt, eine Bewachung rund um die Uhr ist nicht sicher – nichts im Auto lassen. Angaben laut Reiseportalen, vor Ort prüfen')])]
 def z(name, f, text, lat, lon, d=''): return dict(name=name, f=f, text=text, lat=lat, lon=lon, d=d)
 PZ = {
  'gopeng': [z('Gua Tempurung', 'tempurung', 'Große Tropfsteinhöhle bei Gopeng mit Holzstegen, geführte Touren von kurz bis abenteuerlich.', 4.415, 101.188, 'Ausfahrt Gopeng, ca. 10 min von der Autobahn'),
@@ -144,6 +142,7 @@ PZ = {
  'kuantan': [z('Sultan-Ahmad-Shah-Moschee', 'kuantanmosque', 'Die Staatsmoschee mit blauen Kuppeln im Zentrum von Kuantan.', 3.807, 103.326, 'Kuantan, ca. 30 min vor Cherating'),
              z('Teluk Cempedak', 'cempedak', 'Stadtstrand von Kuantan mit Felsen, Promenade und Cafés – ideal zum Beine vertreten.', 3.812, 103.372, 'Kuantan, kleiner Abstecher')],
  'pekan': [z('Pekan – Königsstadt', 'pekan', 'Sitz des Sultans von Pahang; das Museum Sultan Abu Bakar zeigt Geschichte und Königsschätze.', 3.493, 103.390, 'direkt an der Küstenstraße')],
+ 'bentong': [z('Bentong', 'bentong', 'Kleinstadt am Fuß der Berge kurz vor KL, bekannt für Ingwer, Durian und Kopitiam-Frühstück.', 3.5225, 101.9100, 'Ausfahrt Bentong, ca. 10 min von der Autobahn')],
  'endau': [z('Endau', 'endau', 'Fischerhafen an der Flussmündung – kurze Pause mit Blick auf die Boote, Seafood-Lokale.', 2.653, 103.620, 'ca. 45 min vor Mersing')],
  'kluang': [z('Kluang – alter Bahnhof', 'kluang', 'Der historische Bahnhof ist bekannt für das Kluang Rail Coffee mit Kaya-Toast und Kopi.', 2.034, 103.318, 'direkt an der Strecke')],
  'ayer': [z('Ayer Hitam', 'ayerhitam', 'Rastort an der alten Hauptstraße, bekannt für Töpferläden und Imbissstände.', 1.917, 103.183, 'kurz vor der Autobahn Nord-Süd')],
@@ -176,8 +175,9 @@ EX['cameron'] = [z('BOH-Teeplantage Sungai Palas', 'bohtea', 'Teestube mit Terra
                  z('Erdbeerfarm', 'strawberry', 'Erdbeeren selbst pflücken, dazu Erdbeer-Shakes und Scones.', 4.4950, 101.3920, '~10 min'),
                  z('Sam-Poh-Tempel Brinchang', 'brinchang', 'Bunter buddhistischer Tempel oberhalb von Brinchang.', 4.4880, 101.3860, '~10 min')]
 EX['taman'] += [z('Dschungelpfad & Bukit Teresek', 'tnforest', 'Gut ausgebaute Holzstege durch den Regenwald, Aufstieg zum Aussichtspunkt Bukit Teresek.', 4.3900, 102.4060, 'ab Parkzentrale')]
-EX['mersing'] = [z('Pantai Air Papan', 'airpapan', 'Langer, ruhiger Sandstrand nördlich von Mersing.', 2.5550, 103.8450, '~20 min'),
-                 z('Endau-Rompin-Nationalpark', 'endaurompin', 'Unberührter Tieflandregenwald mit Flüssen und Wasserfällen – eher Tagesausflug mit Führer.', 2.4400, 103.2500, '~1,5 h')]
+EX['mersing'] = [z('Endau-Rompin-Nationalpark', 'endaurompin', 'Unberührter Tieflandregenwald mit Flüssen und Wasserfällen – eher Tagesausflug mit Führer.', 2.4400, 103.2500, '~1 h'),
+                 z('Pantai Air Papan', 'airpapan', 'Langer, ruhiger Sandstrand nördlich von Mersing.', 2.5550, 103.8450, '~40 min'),
+                 z('Mersing', 'mersing', 'Hafenstadt mit Fischmarkt, Moschee und Seafood-Lokalen am Fluss.', 2.4305, 103.8355, '~35 min')]
 EX['tioman'] += [z('Salang', 'salang', 'Lebhafteres Dorf im Norden mit Schnorchelriff und Strandbars, per Wassertaxi.', 2.8790, 104.1530, '~20 min Boot')]
 EX['batu'] = [z('Dark Cave', 'darkcave', 'Naturhöhle neben der Haupthöhle – geführte Touren zu Fledermäusen und Tropfsteinen.', 3.2380, 101.6840, 'vor Ort'),
               z('FRIM Kepong', 'frim', 'Waldforschungsinstitut mit Regenwald, Wanderwegen und Picknickplätzen.', 3.2350, 101.6340, '~20 min'),
@@ -185,16 +185,16 @@ EX['batu'] = [z('Dark Cave', 'darkcave', 'Naturhöhle neben der Haupthöhle – 
 for k, v in EX.items(): PL[k]['ex'] = v
 MORE = {'klia': [('putrain', 'Putra-Moschee, Kuppel innen')], 'ipoh': [('ipohhall', 'Altes Rathaus Ipoh bei Nacht')],
         'taman': [('tahan', 'Kuala Tahan mit schwimmenden Restaurants')],
-        'mersing': [('mersingmosque', 'Moschee in Mersing'), ('mersingriver', 'Sungai Mersing mit Fischerbooten')],
+        'mersing': [('mersingriver', 'Sungai Mersing mit Fischerbooten')],
         'batu': [('hanuman', 'Hanuman-Statue an den Batu Caves')]}
 for k, v in MORE.items(): PL[k]['img'] = PL[k]['img'] + [dict(f=f, alt=a) for f, a in v]
 for k, p in PL.items():
     fs = [i['f'] for i in p['img']]
     p['gal'] = p['img'] + [dict(f=e['f'], alt=e['name']) for e in p.get('ex', []) if e['f'] and e['f'] not in fs]
 
-GM1 ='https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
-GM2 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Cherating,+26080+Balok,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
-FERRY = 'Fähre Mersing → ABC ca. 2 h'
+GM1 ='https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Tanjung+Gemok+Ferry+Terminal,+Rompin,+Pahang,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
+GM2 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Cherating,+26080+Balok,+Pahang,+Malaysia/Tanjung+Gemok+Ferry+Terminal,+Rompin,+Pahang,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
+FERRY = 'Fähre Tanjung Gemok → ABC ca. 1,5–2,5 h'
 def st(pid, dates, n, lg): return dict(PL[pid], id=pid, dates=dates, n=n, leg=lg)
 
 PLANS = {
@@ -203,17 +203,17 @@ PLANS = {
          st('ipoh', '11.–13. Aug.', 2, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
          st('taman', '13.–16. Aug.', 3, leg('Ipoh → Taman Negara (über Tanah Rata)', (L2[1][0]+L2[2][0], L2[1][1]+L2[2][1]), pz=['highlands','lipis'])),
          st('cherating', '16.–18. Aug.', 2, leg('Taman Negara → Cherating', L2[3], pz=['kuantan'])),
-         st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[4], '+ ' + FERRY + ' – ohne Pausen, direkt zur Fähre')),
-         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[5], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
+         st('tioman', '18.–23. Aug.', 5, leg('Cherating → Tanjung Gemok', L2[4], '+ ' + FERRY + ' – ohne Pausen, direkt zur Fähre')),
+         st('batu', '23.–24. Aug.', 1, leg('Tanjung Gemok → Batu Caves', L2[5], '(nach der Fähre zurück, über Kuantan)', pz=['pekan','bentong'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L2[6]))]),
  'v1': dict(label='Alternative', sub='mit Cameron Highlands', gmaps=GM1, route=R1, km=round(sum(l[0] for l in L1)), via=[],
   stops=[st('klia', '10.–11. Aug.', 1, dict(label='Ankunft am Flughafen', km=0, h=0)),
          st('ipoh', '11.–12. Aug.', 1, leg('Flughafen KLIA → Ipoh', L1[0], pz=['gopeng'])),
          st('cameron', '12.–14. Aug.', 2, leg('Ipoh → Cameron Highlands', L1[1])),
          st('taman', '14.–17. Aug.', 3, leg('Cameron Highlands → Taman Negara', L1[2], pz=['lipis'])),
-         st('mersing', '17.–18. Aug.', 1, leg('Taman Negara → Mersing', L1[3], pz=['kuantan','pekan','endau'])),
+         st('mersing', '17.–18. Aug.', 1, leg('Taman Negara → Tanjung Gemok', L1[3], pz=['kuantan','pekan'])),
          st('tioman', '18.–23. Aug.', 5, dict(label=FERRY, km=0, h=0)),
-         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L1[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
+         st('batu', '23.–24. Aug.', 1, leg('Tanjung Gemok → Batu Caves', L1[4], '(nach der Fähre zurück, über Kuantan)', pz=['bentong'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L1[5]))]),
 }
 for p in PLANS.values(): assert sum(s['n'] for s in p['stops']) == 17
