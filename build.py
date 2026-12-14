@@ -168,7 +168,7 @@ EX = {
 }
 for k, v in EX.items(): PL[k]['ex'] = v
 
-GM1 ='https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
+GM1 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 GM2 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Cherating,+26080+Balok,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 FERRY = 'Fähre Mersing → ABC ca. 2 h'
 def st(pid, dates, n, lg): return dict(PL[pid], id=pid, dates=dates, n=n, leg=lg)
@@ -182,15 +182,14 @@ PLANS = {
          st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[3], '+ ' + FERRY, pz=['pekan','endau'])),
          st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L2[5]))]),
- 'v1': dict(label='Alternative', sub='mit Cameron Highlands', gmaps=GM1, route=R1, km=round(sum(l[0] for l in L1)), via=[],
+ 'v1': dict(label='Alternative', sub='mit Nacht in Mersing', gmaps=GM1, route=R1, km=round(sum(l[0] for l in L1)), via=[],
   stops=[st('klia', '10.–11. Aug.', 1, dict(label='Ankunft am Flughafen', km=0, h=0)),
-         st('ipoh', '11.–12. Aug.', 1, leg('Flughafen KLIA → Ipoh', L1[0], pz=['gopeng'])),
-         st('cameron', '12.–14. Aug.', 2, leg('Ipoh → Cameron Highlands', L1[1])),
-         st('taman', '14.–17. Aug.', 3, leg('Cameron Highlands → Taman Negara', L1[2], pz=['lipis'])),
-         st('mersing', '17.–18. Aug.', 1, leg('Taman Negara → Mersing', L1[3], pz=['kuantan','pekan','endau'])),
+         st('ipoh', '11.–13. Aug.', 2, leg('Flughafen KLIA → Ipoh', L1[0], pz=['gopeng'])),
+         st('taman', '13.–17. Aug.', 4, leg('Ipoh → Taman Negara', L1[1], pz=['highlands','lipis'])),
+         st('mersing', '17.–18. Aug.', 1, leg('Taman Negara → Mersing', L1[2], pz=['kuantan','pekan','endau'])),
          st('tioman', '18.–23. Aug.', 5, dict(label=FERRY, km=0, h=0)),
-         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L1[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
-         st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L1[5]))]),
+         st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L1[3], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
+         st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L1[4]))]),
 }
 for p in PLANS.values(): assert sum(s['n'] for s in p['stops']) == 17
 VIA = {k: dict(name=PL[k]['name'], short=PL[k]['short'], lat=PL[k]['lat'], lon=PL[k]['lon']) for k in ['mersing']}
