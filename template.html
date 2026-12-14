@@ -193,7 +193,7 @@ if(PLANS[location.hash.slice(1)])plan=location.hash.slice(1);
 const renderMap=()=>{const p=PLANS[plan];let html=base;
  html+=`<polyline class="road halo" points="${pts(p.route)}"/><polyline class="road" points="${pts(p.route)}"/>`;
  const [a,b]=P(103.8355,2.4305),[c,d]=P(104.158,2.827);html+=`<path class="ferry" d="M${a},${b} Q${(a+c)/2+18},${(b+d)/2+10} ${c},${d}"/>`;
- const air=P(101.7016,2.7417);
+ const air=P(101.7016,2.7417);if(!STOPS.some(s=>s.id==='klia'))
  html+=`<g class="mk air" transform="translate(${air})"><g class="sc"><circle r="11"/><text class="n">✈</text><text class="l" x="15" y="18">Flughafen KLIA</text></g></g>`;
  html+=p.via.map(k=>{const v=VIA[k],[x,y]=P(v.lon,v.lat);return `<g class="mk via" transform="translate(${x},${y})"><g class="sc"><circle r="7"/><text class="l" x="12" y="5">${esc(v.short)} (Fähre)</text></g></g>`}).join('');
  html+=STOPS.flatMap((s,i)=>(s.leg.pause||[]).map((z,j)=>{const [x,y]=P(z.lon,z.lat);return `<g class="mk pz" data-i="${i}" data-j="${j}" transform="translate(${x},${y})"><g class="sc"><circle r="6"/><text class="l" x="9" y="4">${esc(z.name)}</text></g></g>`})).join('');
@@ -257,7 +257,7 @@ det.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  if(b.dataset.g){const g=$('gal');g.scrollBy({left:+b.dataset.g*g.clientWidth,behavior:'smooth'})}});
 det.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth,behavior:'smooth'})}});
 
-const cols={ipoh:'#0e7c66',cameron:'#2a9d8f',taman:'#1b6b3a',cherating:'#c8553d',mersing:'#e76f51',tioman:'#0a6c8c',batu:'#b5179e',kl:'#d62828'};
+const cols={klia:'#4a5d58',ipoh:'#0e7c66',cameron:'#2a9d8f',taman:'#1b6b3a',cherating:'#c8553d',mersing:'#e76f51',tioman:'#0a6c8c',batu:'#b5179e',kl:'#d62828'};
 const setPlan=(v,keepStop)=>{plan=v;const p=PLANS[v];STOPS=p.stops;
  document.querySelectorAll('#plans button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===v));
  $('km').textContent=p.km.toLocaleString('de-DE');$('nst').textContent=STOPS.length;

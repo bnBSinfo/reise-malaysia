@@ -48,6 +48,11 @@ def leg(label, kmh, note='', pz=()):
 
 # --- places
 PL = {
+ 'klia': dict(name='Flughafen KLIA', short='Flughafen', lat=2.7417, lon=101.7016, ly=18,
+  text='Ankunftsnacht direkt am Flughafen Kuala Lumpur (KLIA): ausschlafen nach dem Langstreckenflug und am nächsten Morgen ausgeruht den Mietwagen übernehmen.',
+  hi=['Mietwagen erst am 11. August übernehmen – nach dem Flug nicht gleich im Dunkeln fahren', 'Hotels direkt am Terminal oder mit Shuttle', 'SIM-Karte und Bargeld (Ringgit) schon in der Ankunftshalle besorgen', 'Touch-’n-Go-Karte für die Autobahnmaut kaufen'],
+  tip='Malaysia fährt links. Die Mautstellen auf den Autobahnen akzeptieren eine Touch-’n-Go-Karte; viele Mietwagenfirmen geben eine mit – bei der Übernahme nachfragen.',
+  img=[dict(f='klia', alt='Ankunftshalle, Flughafen KLIA Terminal 1')]),
  'ipoh': dict(name='Ipoh', short='Ipoh', lat=4.5975, lon=101.0901, lx=-17, la='end',
   text='Start der Rundreise: Die Stadt im Kinta-Tal ist umgeben von Kalksteinfelsen, in deren Höhlen chinesische Tempel liegen. Gute erste Etappe, um sich an den Mietwagen und den Linksverkehr zu gewöhnen.',
   hi=['Kek Lok Tong – Höhlentempel mit Durchgang zu einem Garten mit See vor der Felswand', 'Sam Poh Tong – ältester Höhlentempel der Gegend, mit Schildkrötenteich', 'Altstadt mit Concubine Lane und Wandbildern', 'Ipoh White Coffee und Bean Sprout Chicken probieren'],
@@ -93,10 +98,10 @@ PL = {
 BK = 'https://www.booking.com/hotel/my/'
 def o(name, slug, score, n, total, nights, info): return dict(name=name, url=BK + slug + '.de.html', score=score, n=n, total=total, pn=round(total / nights), info=info)
 STAY = {
- 'ipoh': dict(status='offen', opts=[
-   o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 142, 2, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
-   o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 88, 2, 'Suite mit 2 Schlafzimmern, 60 m²'),
-   o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 193, 2, '2 Hotelzimmer mit Frühstück')]),
+ 'ipoh': dict(status='offen', note='Preise aus der Suche für 2 Nächte auf 1 Nacht umgerechnet – vor dem Buchen neu suchen.', opts=[
+   o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 71, 1, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
+   o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 44, 1, 'Suite mit 2 Schlafzimmern, 60 m²'),
+   o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 97, 1, '2 Hotelzimmer mit Frühstück')]),
  'taman': dict(status='offen', opts=[
    o("D'pinggir Guest Room", 'di-39-pinggir-guest-house', '8,5', '360', 193, 3, '2 Zimmer mit Queensize-Bett'),
    o('Kirana Guestroom', 'kirana-guestroom', '8,5', '111', 169, 3, '2 Doppelzimmer mit eigenem Bad'),
@@ -163,14 +168,16 @@ def st(pid, dates, n, lg): return dict(PL[pid], id=pid, dates=dates, n=n, leg=lg
 
 PLANS = {
  'v2': dict(label='Hauptplan', sub='mit Cherating', gmaps=GM2, route=R2, km=round(sum(l[0] for l in L2)), via=['mersing'],
-  stops=[st('ipoh', '10.–12. Aug.', 2, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
+  stops=[st('klia', '10.–11. Aug.', 1, dict(label='Ankunft am Flughafen', km=0, h=0)),
+         st('ipoh', '11.–12. Aug.', 1, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
          st('taman', '12.–15. Aug.', 3, leg('Ipoh → Taman Negara', L2[1], pz=['lipis'])),
          st('cherating', '15.–18. Aug.', 3, leg('Taman Negara → Cherating', L2[2], pz=['kuantan'])),
          st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[3], '+ ' + FERRY, pz=['pekan','endau'])),
          st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[4], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L2[5]))]),
  'v1': dict(label='Alternative', sub='mit Cameron Highlands', gmaps=GM1, route=R1, km=round(sum(l[0] for l in L1)), via=[],
-  stops=[st('ipoh', '10.–12. Aug.', 2, leg('Flughafen KLIA → Ipoh', L1[0], pz=['gopeng'])),
+  stops=[st('klia', '10.–11. Aug.', 1, dict(label='Ankunft am Flughafen', km=0, h=0)),
+         st('ipoh', '11.–12. Aug.', 1, leg('Flughafen KLIA → Ipoh', L1[0], pz=['gopeng'])),
          st('cameron', '12.–14. Aug.', 2, leg('Ipoh → Cameron Highlands', L1[1])),
          st('taman', '14.–17. Aug.', 3, leg('Cameron Highlands → Taman Negara', L1[2], pz=['lipis'])),
          st('mersing', '17.–18. Aug.', 1, leg('Taman Negara → Mersing', L1[3], pz=['kuantan','pekan','endau'])),
