@@ -165,6 +165,33 @@ EX = {
 }
 for k, v in EX.items(): PL[k]['ex'] = v
 
+EX['klia'] = [z('Sepang International Circuit', 'sepang', 'Formel-1-Rennstrecke direkt neben dem Flughafen – Tribünen und Museum, an manchen Tagen Fahrten auf der Strecke.', 2.7606, 101.7381, '~15 min'),
+              z('Strand Bagan Lalang', 'baganlalang', 'Ruhiger Strand an der Westküste mit Casuarina-Bäumen und Sonnenuntergang über der Straße von Malakka.', 2.6018, 101.7020, '~30 min'),
+              z('Putrajaya & Putra-Moschee', 'putramosque', 'Rosa Moschee am See in der Regierungsstadt – Besuch mit Gewändern vom Eingang.', 2.9360, 101.6895, '~25 min')]
+EX['ipoh'] += [z("Kellie's Castle", 'kellie', 'Unvollendete Villa eines schottischen Pflanzers mit Türmen und Geheimgängen.', 4.4735, 101.0866, '~25 min'),
+               z('Gunung Lang', 'gununglang', 'Freizeitpark an einem See zwischen Kalksteinfelsen, kurze Bootsfahrt zum Park.', 4.6264, 101.0947, '~10 min'),
+               z('Bahnhof & Altstadt', 'ipohstation', 'Kolonialer Bahnhof („Taj Mahal von Ipoh“), daneben Rathaus und Altstadtgassen.', 4.5970, 101.0727, 'Stadtmitte')]
+EX['cameron'] = [z('BOH-Teeplantage Sungai Palas', 'bohtea', 'Teestube mit Terrasse über den Teefeldern, Fabrikbesichtigung.', 4.5165, 101.4116, '~25 min'),
+                 z('Mossy Forest', 'mossy', 'Moosbedeckter Nebelwald am Gunung Brinchang mit Holzsteg.', 4.5240, 101.3830, '~40 min'),
+                 z('Erdbeerfarm', 'strawberry', 'Erdbeeren selbst pflücken, dazu Erdbeer-Shakes und Scones.', 4.4950, 101.3920, '~10 min'),
+                 z('Sam-Poh-Tempel Brinchang', 'brinchang', 'Bunter buddhistischer Tempel oberhalb von Brinchang.', 4.4880, 101.3860, '~10 min')]
+EX['taman'] += [z('Dschungelpfad & Bukit Teresek', 'tnforest', 'Gut ausgebaute Holzstege durch den Regenwald, Aufstieg zum Aussichtspunkt Bukit Teresek.', 4.3900, 102.4060, 'ab Parkzentrale')]
+EX['mersing'] = [z('Pantai Air Papan', 'airpapan', 'Langer, ruhiger Sandstrand nördlich von Mersing.', 2.5550, 103.8450, '~20 min'),
+                 z('Endau-Rompin-Nationalpark', 'endaurompin', 'Unberührter Tieflandregenwald mit Flüssen und Wasserfällen – eher Tagesausflug mit Führer.', 2.4400, 103.2500, '~1,5 h')]
+EX['tioman'] += [z('Salang', 'salang', 'Lebhafteres Dorf im Norden mit Schnorchelriff und Strandbars, per Wassertaxi.', 2.8790, 104.1530, '~20 min Boot')]
+EX['batu'] = [z('Dark Cave', 'darkcave', 'Naturhöhle neben der Haupthöhle – geführte Touren zu Fledermäusen und Tropfsteinen.', 3.2380, 101.6840, 'vor Ort'),
+              z('FRIM Kepong', 'frim', 'Waldforschungsinstitut mit Regenwald, Wanderwegen und Picknickplätzen.', 3.2350, 101.6340, '~20 min'),
+              z('Kanching-Wasserfall', 'kanching', 'Wasserfall in mehreren Stufen im Wald nördlich von Batu Caves – Badestellen.', 3.2950, 101.6250, '~25 min')]
+for k, v in EX.items(): PL[k]['ex'] = v
+MORE = {'klia': [('putrain', 'Putra-Moschee, Kuppel innen')], 'ipoh': [('ipohhall', 'Altes Rathaus Ipoh bei Nacht')],
+        'taman': [('tahan', 'Kuala Tahan mit schwimmenden Restaurants')],
+        'mersing': [('mersingmosque', 'Moschee in Mersing'), ('mersingriver', 'Sungai Mersing mit Fischerbooten')],
+        'batu': [('hanuman', 'Hanuman-Statue an den Batu Caves')]}
+for k, v in MORE.items(): PL[k]['img'] = PL[k]['img'] + [dict(f=f, alt=a) for f, a in v]
+for k, p in PL.items():
+    fs = [i['f'] for i in p['img']]
+    p['gal'] = p['img'] + [dict(f=e['f'], alt=e['name']) for e in p.get('ex', []) if e['f'] and e['f'] not in fs]
+
 GM1 ='https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Cameron+Highlands,+39000,+Pahang,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 GM2 = 'https://www.google.com/maps/dir/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/Ipoh,+Perak,+Malaysia/Taman+Negara+National+Park,+27000+Kuala+Tahan,+Pahang,+Malaysia/Cherating,+26080+Balok,+Pahang,+Malaysia/Mersing,+Johor,+Malaysia/Batu-H%C3%B6hlen,+Gombak,+68100+Batu+Caves,+Selangor,+Malaysia/Flughafen+Kuala+Lumpur,+64000,+KLIA,+64000+Sepang,+Selangor,+Malaysia/'
 FERRY = 'Fähre Mersing → ABC ca. 2 h'
@@ -216,6 +243,7 @@ TITLES = {'ipoh-keklok': 'Kek Lok Tong', 'ipoh-sampoh': 'Sam Poh Tong', 'cameron
  'taman-river': 'Sungai Tembeling', 'mersing': 'Mersing', 'tioman-abc': 'Air Batang, Tioman', 'tioman': 'Tioman', 'batu': 'Batu Caves',
  'kl': 'Petronas Towers', 'cherating': 'Cherating Beach', 'cherating-sunset': 'Cherating am Abend'}
 CR = [dict(c, title=TITLES.get(c['k'], c.get('title2', c['k']))) for c in json.load(open(f'{S}/credits.json')) if c['k'] != 'juara']
+for k, p in PL.items(): assert len(p['gal']) >= 5, (k, len(p['gal']))
 
 j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 h = open(f'{HERE}/template.html').read()

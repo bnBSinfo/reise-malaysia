@@ -269,8 +269,8 @@ const select=(i,fly)=>{cur=i;const s=STOPS[i];
  svg.querySelectorAll('.mk[data-i]').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
  document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===undefined&&+b.dataset.i===i));svg.querySelectorAll('.mk.pz').forEach(g=>g.classList.remove('on'));
  hiLeg(i);if(fly)flyLeg(i);const l=s.leg;
- $('mapgal').innerHTML=`<div class="gal" id="gal" tabindex="0" aria-label="Fotos ${esc(s.name)}">${s.img.map(p=>`<figure><img src="img/${esc(p.f)}.jpg" alt="${esc(p.alt)}"><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
- ${s.img.length>1?`<div class="galnav"><button data-g="-1" aria-label="Vorheriges Foto">‹</button><button data-g="1" aria-label="Nächstes Foto">›</button><span>${s.img.length} Fotos</span></div>`:''}`;
+ $('mapgal').innerHTML=`<div class="gal" id="gal" tabindex="0" aria-label="Fotos ${esc(s.name)}">${s.gal.map(p=>`<figure><img src="img/${esc(p.f)}.jpg" alt="${esc(p.alt)}"><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
+ ${s.gal.length>1?`<div class="galnav"><button data-g="-1" aria-label="Vorheriges Foto">‹</button><button data-g="1" aria-label="Nächstes Foto">›</button><span>${s.gal.length} Fotos</span></div>`:''}`;
  det.innerHTML=`<div><div class="when">Station ${i+1} · ${esc(s.dates)} · ${nn(s.n)}</div><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p>
  <div class="drive"><span class="chip">${esc(l.label)}${l.km?`: <b>${l.km} km · ${fmtH(l.h)}</b>`:''}${l.note?' '+esc(l.note):''}</span></div>
  <h3>Höhepunkte</h3><ul>${s.hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
