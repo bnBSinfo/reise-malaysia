@@ -179,7 +179,7 @@ PLANS = {
          st('ipoh', '11.–13. Aug.', 2, leg('Flughafen KLIA → Ipoh', L2[0], pz=['gopeng'])),
          st('taman', '13.–16. Aug.', 3, leg('Ipoh → Taman Negara (über Tanah Rata)', (L2[1][0]+L2[2][0], L2[1][1]+L2[2][1]), pz=['highlands','lipis'])),
          st('cherating', '16.–18. Aug.', 2, leg('Taman Negara → Cherating', L2[3], pz=['kuantan'])),
-         st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[4], '+ ' + FERRY, pz=['pekan','endau'])),
+         st('tioman', '18.–23. Aug.', 5, leg('Cherating → Mersing', L2[4], '+ ' + FERRY + ' – ohne Pausen, direkt zur Fähre')),
          st('batu', '23.–24. Aug.', 1, leg('Mersing → Batu Caves', L2[5], '(nach der Fähre zurück)', pz=['kluang','ayer'])),
          st('kl', '24.–27. Aug.', 3, leg('Batu Caves → Kuala Lumpur', L2[6]))]),
  'v1': dict(label='Alternative', sub='mit Cameron Highlands', gmaps=GM1, route=R1, km=round(sum(l[0] for l in L1)), via=[],
