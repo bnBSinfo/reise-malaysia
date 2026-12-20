@@ -36,6 +36,7 @@ button{font:inherit;cursor:pointer}
 .stay a{font-weight:600}.sm{font-size:14px;color:var(--mute)}.stay .sm b{color:var(--hib)}
 .open{font:600 13px Inter,sans-serif;color:#1b1300;background:var(--sun);border-radius:999px;padding:2px 10px;vertical-align:middle;margin-inline-start:6px}
 .booked{margin:8px 0 0;font-weight:600;color:#0e7c66;font-size:17px}
+.facts .opn b{color:#ff8a80}
 .paid{margin:6px 0 0;font-weight:600;color:#0e7c66}
 .pay{margin:6px 0 0;font-weight:600;color:#b3261e}
 .booked.req{color:#8a5a00}
@@ -148,6 +149,7 @@ footer li{margin:3px 0;break-inside:avoid}
     <div><b>17</b><span>Nächte, 10.–27. Aug.</span></div>
     <div><b id="nst">6</b><span>Unterkünfte</span></div>
     <div><b id="km">–</b><span>km im Auto</span></div>
+    <div class="opn"><b id="open">–</b><span>noch zu bezahlen<br>(Hotels vor Ort)</span></div>
     <div><b>✈ ✓</b><span>Flüge bezahlt<br>Hin EK086 + EK342 · Rück EK345 + EK085</span></div>
    </div>
    <ol class="stops" id="stops"></ol>
@@ -289,7 +291,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowR
 const cols={klia:'#4a5d58',ipoh:'#0e7c66',cameron:'#2a9d8f',taman:'#1b6b3a',cherating:'#c8553d',mersing:'#e76f51',tioman:'#0a6c8c',batu:'#b5179e',kl:'#d62828'};
 const setPlan=(v,keepStop)=>{plan=v;const p=PLANS[v];STOPS=p.stops;
  document.querySelectorAll('#plans button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===v));
- $('km').textContent=p.km.toLocaleString('de-DE');$('nst').textContent=STOPS.length;
+ $('km').textContent=p.km.toLocaleString('de-DE');$('nst').textContent=STOPS.length;{const o=STOPS.reduce((a,s)=>{const m=s.stay&&s.stay.pay&&s.stay.pay.match(/([\d.]+(?:,\d+)?)\s*€/);return a+(m?parseFloat(m[1].replace(/\./g,'').replace(',','.')):0)},0);$('open').textContent=o.toLocaleString('de-DE',{maximumFractionDigits:2})+' €'}
  $('stops').innerHTML=STOPS.map((s,i)=>(s.leg.pause||[]).map((z,j)=>`<li><button class="pzr" data-i="${i}" data-j="${j}" aria-pressed="false"><span class="pnum">P</span><span>${esc(z.name)}<small>Pause · ${esc(z.d)}</small></span><span class="nts"></span></button></li>`).join('')+`<li><button data-i="${i}" aria-pressed="false"><span class="num">${i+1}</span><span>${esc(s.name)}<small>${esc(s.dates)}</small></span><span class="nts">${nn(s.n)}<small class="st ${stt(s)}">${SC[stt(s)].l}</small></span></button></li>`).join('');
  $('nbar').innerHTML=STOPS.map((s,i)=>`<button style="flex:${s.n};background:${SC[stt(s)].c};color:${SC[stt(s)].t}" data-i="${i}" aria-label="${esc(s.name)}, ${nn(s.n)}"><b>${s.n}</b><small>${esc(s.short)} ${SC[stt(s)].l[0]}</small></button>`).join('');
  $('gmaps').href=p.gmaps;$("pnote").hidden=true;
