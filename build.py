@@ -102,7 +102,7 @@ STAY = {
    o('Sunway Onsen Signature Suites', 'ipoh-sunway-onsen-3mins-walk-to-lost-world-themepark-6-11pax-2parking-ulu-kinta', '8,5', '1.294', 142, 2, '2 Schlafzimmer, 76 m², 2 Bäder, direkt am Freizeitpark Lost World of Tambun'),
    o('Stallionz Premium Suites', 'the-stallionz-premium-suites-at-ipoh-by-byon', '8,8', '342', 88, 2, 'Suite mit 2 Schlafzimmern, 60 m²'),
    o('Artworks Hotel', 'artworks-ipoh', '7,9', '602', 193, 2, '2 Hotelzimmer mit Frühstück')]),
- 'klia': dict(status='gebucht', name='Holiday Inn', opts=[]),
+ 'klia': dict(status='gebucht', name='Holiday Inn (10.–11. Aug.)', opts=[]),
  'taman': dict(status='gebucht', name='Mutiara Taman Negara (13.–16. Aug.)', opts=[
    o('Kirana Guestroom', 'kirana-guestroom', '8,5', '111', 178, 3, '2 Doppelzimmer mit eigenem Bad'),
    o("D'pinggir Guest Room", 'di-39-pinggir-guest-house', '8,5', '360', 200, 3, '2 Zimmer mit Queensize-Bett'),
