@@ -111,7 +111,7 @@ STAY = {
    o('Tanjung Inn', 'tanjung-inn-kuantan', '7,9', '299', 183, 2, '2 Zimmer, nah am Strand'),
    o('The Nest', 'the-nest-balok', '8,4', '9', 100, 2, '2 Doppelzimmer'),
    o('Royale Chulan Cherating Chalet', 'royale-chulan-cherating-chalet', '8,2', '1.125', 323, 2, '2 Chalets mit Frühstück, Strandresort (über Budget)')]),
- 'tioman': dict(status='gebucht', opts=[]),
+ 'tioman': dict(status='gebucht', pay='Noch zu bezahlen: 840 €', opts=[]),
  'batu': dict(status='offen', note='Alternative: gleich 4 Nächte in Kuala Lumpur bleiben – Batu Caves liegt nur 14 km entfernt.', opts=[
    o('Modern Escape Urban 360', 'modern-escape-urban-360-by-luvit-stay', '9,2', '17', 103, 1, '2 Schlafzimmer, 90 m², 2 km zu den Höhlen'),
    o('Veloura Luxury Stay', 'veloura-luxury-stay', '9,7', '10', 74, 1, '3 Schlafzimmer, 1,8 km zu den Höhlen')]),
